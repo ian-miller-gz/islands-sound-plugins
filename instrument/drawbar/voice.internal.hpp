@@ -20,7 +20,7 @@ struct Organ {
   Float levels[WHEELS] = {};
   Float strikes[WHEELS] = {};
   Float gains[BARS] = {};
-  Flag keys[CORE::PHASE::PITCHES] = {};
+  Float keys[CORE::PHASE::PITCHES] = {};
   Whole held = 0;
   Float pole = 1;
   Float accent = 0;

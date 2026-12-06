@@ -1,6 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
-#include <cstdio>
-
+#include "../../core/table/table.hpp"
 #include "compressor.hpp"
 
 namespace {
@@ -73,9 +72,8 @@ auto SOUND::PLUGINS::COMPRESSOR::notation(Whole index, Float value) -> String {
   Row found;
   if (!::row(index, found)) return {};
   if (found.steps != 0) return CHOICES[Whole(clamped(index, value))];
-  char text[32];
-  std::snprintf(text, sizeof(text), "%.3f%s", double(value), found.unit);
-  return text;
+  return CORE::TABLE::figure(
+    value, found.most >= CORE::TABLE::COARSE, found.unit);
 }
 
 auto SOUND::PLUGINS::COMPRESSOR::label(Whole index) -> String {

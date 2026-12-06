@@ -15,7 +15,7 @@ constexpr Whole PARAMETERS = 5;
 inline constexpr STRING::Hot SIGNS[] = {"Positive", "Negative"};
 
 inline constexpr CORE::TABLE::Row ROWS[] = {
-  {"Feedback", "", 0.5f, 0, 0.95f, 0, nullptr},
+  {"Feedback", "%", 0.5f, 0, 0.95f, 0, nullptr},
   {"Manual", "ms", 1, 0.1f, 10, 0, nullptr},
   {"Rate", "Hz", 0.25f, 0.02f, 5, 0, nullptr},
   {"Depth", "ms", 2, 0, 10, 0, nullptr},

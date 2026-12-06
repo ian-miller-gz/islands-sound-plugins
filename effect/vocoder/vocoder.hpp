@@ -56,7 +56,7 @@ inline constexpr CORE::TABLE::Row ROWS[] = {
   {"Attack", "s", 0.005f, QUICKEST, SLOWEST, 0, nullptr},
   {"Release", "s", 0.05f, QUICKEST, SLOWEST, 0, nullptr},
   {"Unvoiced", "", 0.5f, 0, 1, 0, nullptr},
-  {"Dry", "", 0, 0, 1, 0, nullptr}};
+  {"Dry", "%", 0, 0, 1, 0, nullptr}};
 
 inline constexpr CORE::TABLE::Sheet SHEET = CORE::TABLE::sheet(ROWS);
 static_assert(SHEET.count == PARAMETERS);

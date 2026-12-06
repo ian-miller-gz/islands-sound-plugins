@@ -16,7 +16,7 @@ constexpr Float THIRD = 3.0f;
 inline constexpr CORE::TABLE::Row ROWS[] = {
   {"Formant", "st", THIRD, -OCTAVE, OCTAVE, 0, nullptr},
   {"Pitch", "st", 0, -OCTAVE, OCTAVE, 0, nullptr},
-  {"Mix", "", 1, 0, 1, 0, nullptr}};
+  {"Mix", "%", 1, 0, 1, 0, nullptr}};
 
 inline constexpr CORE::TABLE::Sheet SHEET = CORE::TABLE::sheet(ROWS);
 static_assert(SHEET.count == PARAMETERS);

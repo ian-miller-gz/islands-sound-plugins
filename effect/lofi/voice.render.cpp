@@ -4,6 +4,10 @@
 namespace {
 using namespace SOUND::PLUGINS;
 
+constexpr Float HOLD = 0.9998f;
+constexpr Float OPEN = 1.0e-3f;
+constexpr Float FULL = 1.0f;
+
 auto worn(LOFI::Effect &effect, LOFI::Strip &strip, Float in, Float wave)
   -> Float {
   const Float wobbled = CORE::LINE::read(strip.line, strip.sweep, wave);
@@ -11,7 +15,11 @@ auto worn(LOFI::Effect &effect, LOFI::Strip &strip, Float in, Float wave)
   const Float narrowed = CORE::FILTER::tick(strip.before, wobbled);
   const Float crushed = CORE::SHAPER::tick(strip.crusher, narrowed);
   const Float hiss = effect.floor * CORE::NOISE::tick(strip.white);
-  return CORE::FILTER::tick(strip.after, crushed) + hiss;
+  const Float made = CORE::FILTER::tick(strip.after, crushed);
+  const Float size = made < 0 ? -made : made;
+  strip.riding = size > strip.riding ? size : strip.riding * ::HOLD;
+  const Float open = strip.riding >= ::OPEN ? ::FULL : strip.riding / ::OPEN;
+  return made + hiss * open;
 }
 
 }  // namespace

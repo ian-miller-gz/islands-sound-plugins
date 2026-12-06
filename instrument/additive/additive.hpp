@@ -64,7 +64,7 @@ inline constexpr CORE::TABLE::Row ROWS[] = {
   {"Envelope", "oct", 2, 0, OCTAVES, 0, nullptr},
   {"Sweep", "s", 0.011f, QUICKEST, LONGEST, 0, nullptr},
   {"Close", "s", 0.6f, QUICKEST, LONGEST, 0, nullptr},
-  {"Velocity", "", 0.5f, 0, 1, 0, nullptr},
+  CORE::TABLE::VELOCITY,
   {"Touch", "oct", 1, 0, REACH, 0, nullptr},
   {"Rate", "Hz", 0.5f, SLOWEST, FASTEST, 0, nullptr},
   {"Wave", "", 0, 0, SHAPES, SHAPES, WAVES},

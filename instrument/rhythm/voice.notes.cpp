@@ -60,6 +60,7 @@ void run(RHYTHM::Box &box) {
 
 void SOUND::PLUGINS::RHYTHM::apply(
   Box &box, const AUDIO::PLUGIN::Event &event) {
+  if (CORE::CLOCK::heard(box.clock, event)) return pace(box);
   if (event.kind == AUDIO::PLUGIN::Event::CONTROLLER) {
     if (event.index >= PARAMETERS) return;
     box.rows[event.index] =

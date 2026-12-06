@@ -16,7 +16,7 @@ constexpr Float DEEPEST = 50;
 
 inline constexpr CORE::TABLE::Row ROWS[] = {
   {"Rate", "Hz", 11025, 1000, 48000, 0, nullptr},
-  {"Bits", "", 10, 4, 16, 0, nullptr},
+  {"Bits", "", 10, 4, 16, 12, nullptr},
   {"Wow", "ct", 8, 0, DEEPEST, 0, nullptr},
   {"Noise", "dB", -54, -96, -24, 0, nullptr},
   {"Band", "Hz", 6000, 1000, 20000, 0, nullptr}};

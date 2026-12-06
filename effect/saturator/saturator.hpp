@@ -19,7 +19,7 @@ inline constexpr CORE::TABLE::Row ROWS[] = {
   {"Hiss", "", 0, 0, 1, 0, nullptr},
   {"Low", "Hz", 30, 10, 200, 0, nullptr},
   {"High", "Hz", 12000, 2000, 20000, 0, nullptr},
-  {"Mix", "", 1, 0, 1, 0, nullptr}};
+  {"Mix", "%", 1, 0, 1, 0, nullptr}};
 
 inline constexpr CORE::TABLE::Sheet SHEET = CORE::TABLE::sheet(ROWS);
 static_assert(SHEET.count == PARAMETERS);

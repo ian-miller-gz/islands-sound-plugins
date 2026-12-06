@@ -10,6 +10,8 @@
 
 namespace SOUND::PLUGINS::OPERATOR {
 
+constexpr Float HEADROOM = 1.29f;
+
 template <Whole... AT>
 inline constexpr CORE::TABLE::Row LISTED[] = {
   (AT < SECOND ? describe(AT) : extend(AT))...};

@@ -22,7 +22,7 @@ inline constexpr CORE::TABLE::Row ROWS[] = {
   {"Stages", "", 0, 0, 2, 2, COUNTS},
   {"Rate", "Hz", 0.5f, 0.02f, 5, 0, nullptr},
   {"Depth", "", 0.7f, 0, 1, 0, nullptr},
-  {"Feedback", "", 0.3f, 0, 0.9f, 0, nullptr},
+  {"Feedback", "%", 0.3f, 0, 0.9f, 0, nullptr},
   {"Centre", "Hz", 700, 100, 4000, 0, nullptr}};
 
 inline constexpr CORE::TABLE::Sheet SHEET = CORE::TABLE::sheet(ROWS);

@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 #include "voice.internal.hpp"
+#include "bull.panels.hpp"
 
 namespace {
 using namespace SOUND::PLUGINS;
@@ -37,6 +38,7 @@ const AUDIO::PLUGIN::Plug surface = {
   {.name = "bull",
    .type = "emulator",
    .voicing = SOUND::PLUGIN::MONO,
-   .surface = &surface});
+   .surface = &surface,
+   .panels = BULL::PANELS});
 
 }  // namespace

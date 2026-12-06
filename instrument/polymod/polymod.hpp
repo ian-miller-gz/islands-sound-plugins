@@ -8,6 +8,8 @@
 
 namespace SOUND::PLUGINS::POLYMOD {
 
+constexpr Float HEADROOM = 0.45f;
+
 constexpr Float CENTS = 200;
 constexpr Float QUARTER = 50;
 constexpr Float DETUNING = 50;
@@ -77,7 +79,7 @@ inline constexpr CORE::TABLE::Row ROWS[] = {
   {"Release", "", 1, 0, 1, 1, nullptr},
   {"Hold", "", 0, 0, 1, 1, nullptr},
   {"Volume", "", 0.5f, 0, 1, 0, nullptr},
-  {"Velocity", "", 0.5f, 0, 1, 0, nullptr},
+  CORE::TABLE::VELOCITY,
   {"Touch", "oct", 1, 0, DEPTH, 0, nullptr},
   {"Drift", "ct", 3, 0, WANDER, 0, nullptr},
   {"Trim", "", 0.3f, 0, 1, 0, nullptr},

@@ -1,4 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
+#include <algorithm>
+
 #include "voice.internal.hpp"
 
 namespace {
@@ -40,15 +42,20 @@ void SOUND::PLUGINS::DRAWBAR::close(Organ &organ) {
   Contacts &contacts = organ.contacts;
   if (contacts.pending == 0) return;
   Whole closing = 0;
-  for (Whole pitch = 0; pitch < CORE::PHASE::PITCHES; ++pitch)
-    if (organ.keys[pitch]) closing += ::due(contacts, pitch);
+  Float weight = 0;
+  for (Whole pitch = 0; pitch < CORE::PHASE::PITCHES; ++pitch) {
+    if (organ.keys[pitch] <= 0) continue;
+    const Whole shut = ::due(contacts, pitch);
+    if (shut > 0) weight = std::max(weight, organ.keys[pitch]);
+    closing += shut;
+  }
   if (closing == 0) return;
   contacts.pending -= closing;
-  CORE::NOISE::strike(organ.click, organ.rows[CLICK] / ::CLICKS);
+  CORE::NOISE::strike(organ.click, organ.rows[CLICK] * weight / ::CLICKS);
   pull(organ);
 }
 
 auto SOUND::PLUGINS::DRAWBAR::closed(const Organ &organ, Whole pitch, Whole bar)
   -> Flag {
-  return organ.keys[pitch] && organ.contacts.waits[pitch][bar] == 0;
+  return organ.keys[pitch] > 0 && organ.contacts.waits[pitch][bar] == 0;
 }

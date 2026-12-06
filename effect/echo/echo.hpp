@@ -16,12 +16,12 @@ constexpr Whole PARAMETERS = 7;
 
 inline constexpr CORE::TABLE::Row ROWS[] = {
   {"Time", "ms", 350, 10, 1000, 0, nullptr},
-  {"Feedback", "", 0.45f, 0, 1.1f, 0, nullptr},
+  {"Feedback", "%", 0.45f, 0, 1.1f, 0, nullptr},
   {"Wow", "", 0.25f, 0, 1, 0, nullptr},
   {"Flutter", "", 0.25f, 0, 1, 0, nullptr},
   {"Saturation", "", 0.3f, 0, 1, 0, nullptr},
   {"Damp", "", 0.4f, 0, 1, 0, nullptr},
-  {"Mix", "", 0.35f, 0, 1, 0, nullptr}};
+  {"Mix", "%", 0.35f, 0, 1, 0, nullptr}};
 
 inline constexpr CORE::TABLE::Sheet SHEET = CORE::TABLE::sheet(ROWS);
 static_assert(SHEET.count == PARAMETERS);

@@ -53,7 +53,7 @@ inline constexpr CORE::TABLE::Row ROWS[] = {
   {"Release", "s", 0.3f, QUICKEST, SLOWEST, 0, nullptr},
   {"Curve", "", EXPONENTIAL, 0, EXPONENTIAL, EXPONENTIAL, CURVES},
   {"Trigger", "", RESUME, 0, RESUME, RESUME, TRIGGERS},
-  {"Velocity", "", 0.5f, 0, 1, 0, nullptr},
+  CORE::TABLE::VELOCITY,
   {"Depth", "", 1, 0, 1, 0, nullptr},
   {"Delay", "s", 0, 0, SLOWEST, 0, nullptr},
   {"Hold", "s", 0, 0, SLOWEST, 0, nullptr},

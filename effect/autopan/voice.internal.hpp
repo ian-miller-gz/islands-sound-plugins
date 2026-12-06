@@ -26,12 +26,15 @@ struct Effect {
   CORE::MODULATOR::Lfo lfo;
   CORE::MODULATOR::Smoother smoother;
   Float rows[PARAMETERS] = {};
+  Float tempo = 0;
   CORE::BLOCK::Meter meter;
 };
 
 void build(Effect &effect);
 void settle(Effect &effect);
 void apply(Effect &effect, const AUDIO::PLUGIN::Event &event);
+
+void hosted(Effect &effect, const AUDIO::PLUGIN::Event &event);
 
 void render(
   void *instance, AUDIO::PLUGIN::Sample *const *lanes, Whole frames,

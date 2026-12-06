@@ -16,11 +16,12 @@ constexpr Float UNITY = 1;
 constexpr Whole SHAPES[] = {CORE::OSCILLATOR::SAW, CORE::OSCILLATOR::PULSE};
 static_assert(std::size(SHAPES) == std::size(ACID::WAVES));
 
-auto shaped(CORE::ENVELOPE::Envelope envelope, Whole rate)
+auto shaped(CORE::ENVELOPE::Envelope envelope, const ACID::Synth &synth)
   -> CORE::ENVELOPE::Envelope {
   envelope.curve = CORE::ENVELOPE::EXPONENTIAL;
   envelope.trigger = CORE::ENVELOPE::RESUME;
-  CORE::ENVELOPE::shape(envelope, rate);
+  envelope.depth = synth.rows[ACID::VELOCITY];
+  CORE::ENVELOPE::shape(envelope, synth.rate);
   return envelope;
 }
 
@@ -29,9 +30,9 @@ void contour(ACID::Synth &synth) {
     synth.rows[ACID::DECAY], synth.rows[ACID::SNAP]};
   for (Whole accent = 0; accent < ACID::ACCENTS; ++accent)
     synth.contours[accent] =
-      ::shaped(CORE::ENVELOPE::AD::create(ATTACK, decays[accent]), synth.rate);
-  synth.amplifier = ::shaped(
-    CORE::ENVELOPE::ADSR::create(ATTACK, HOLD, 0, RELEASE), synth.rate);
+      ::shaped(CORE::ENVELOPE::AD::create(ATTACK, decays[accent]), synth);
+  synth.amplifier =
+    ::shaped(CORE::ENVELOPE::ADSR::create(ATTACK, HOLD, 0, RELEASE), synth);
 }
 
 void glide(ACID::Synth &synth) {

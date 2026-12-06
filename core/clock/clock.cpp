@@ -19,9 +19,10 @@ auto SOUND::PLUGINS::CORE::CLOCK::frames(
 
 void SOUND::PLUGINS::CORE::CLOCK::settle(
   Clock &clock, Float tempo, Float division, Float swing, Whole rate) {
-  const Float span = frames(tempo, division, rate);
+  const Float span = frames(paced(clock, tempo), division, rate);
   if (clock.frames > 0) clock.left *= span / clock.frames;
   clock.rate = rate;
+  clock.division = division;
   clock.frames = span;
   clock.swing = swing < 0 ? 0 : swing > LOOSEST ? LOOSEST : swing;
 }
@@ -52,6 +53,7 @@ void SOUND::PLUGINS::CORE::CLOCK::reset(Clock &clock) {
 auto SOUND::PLUGINS::CORE::CLOCK::advance(
   Clock &clock, Whole frames, Edge *edges, Whole room) -> Whole {
   if (!clock.running || clock.frames <= 0) return 0;
+  if (clock.hosted && !clock.rolling && !clock.keyed) return 0;
   Whole count = 0;
   Float at = clock.left;
   while (at < Float(frames)) {

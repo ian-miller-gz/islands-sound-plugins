@@ -17,10 +17,6 @@ auto sounding(Whole rate, Whole channels) -> void * {
   if (rate == 0 || channels == 0) return nullptr;
   return new Output{.rate = rate, .channels = channels};
 }
-auto speaking(Whole rate, Whole channels) -> void * {
-  if (rate == 0 || channels == 0) return nullptr;
-  return new Midiout{};
-}
 
 void unheard(void *instance) {
   auto *input = static_cast<Input *>(instance);
@@ -32,11 +28,6 @@ void unsounded(void *instance) {
   if (output->stream != AUDIO::OUTPUT::NONE)
     AUDIO::OUTPUT::remove(output->stream);
   delete output;
-}
-void unspoken(void *instance) {
-  auto *out = static_cast<Midiout *>(instance);
-  if (out->output != MIDI::OUTPUT::NONE) MIDI::OUTPUT::remove(out->output);
-  delete out;
 }
 
 auto parameters(void *) -> Whole { return 0; }
@@ -79,13 +70,20 @@ const AUDIO::PLUGIN::Plug midiout = {
   .reading = reading,
   .held = held,
   .control = control,
-  .ins = {{AUDIO::PLUGIN::Port::NOTES}},
+  .ins =
+    {{AUDIO::PLUGIN::Port::NOTES},
+     {AUDIO::PLUGIN::Port::CONTROL},
+     {AUDIO::PLUGIN::Port::PROGRAM}},
   .outs = {}};
 
 const SOUND::PLUGIN::Offer OFFERS[] = {
   {.name = INPUT, .type = "device", .surface = &input, .bind = hear},
   {.name = OUTPUT, .type = "device", .surface = &output, .bind = sound},
-  {.name = MIDIOUT, .type = "device", .surface = &midiout, .bind = speak}};
+  {.name = MIDIOUT,
+   .type = "device",
+   .surface = &midiout,
+   .bind = speak,
+   .clocked = true}};
 
 [[maybe_unused]] const Flag offers =
   std::ranges::all_of(OFFERS, SOUND::PLUGIN::offer);

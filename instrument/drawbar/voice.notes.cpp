@@ -8,8 +8,9 @@ constexpr Whole KINDS = AUDIO::PLUGIN::Event::PROGRAM + 1;
 constexpr Float LETTING = 0.5f;
 
 void release(DRAWBAR::Organ &organ, const AUDIO::PLUGIN::Event &event) {
-  if (event.index >= CORE::PHASE::PITCHES || !organ.keys[event.index]) return;
-  organ.keys[event.index] = false;
+  if (event.index >= CORE::PHASE::PITCHES || organ.keys[event.index] <= 0)
+    return;
+  organ.keys[event.index] = 0;
   --organ.held;
   DRAWBAR::lift(organ, event.index);
   CORE::NOISE::strike(organ.click, organ.rows[DRAWBAR::CLICK] * LETTING);
@@ -18,10 +19,12 @@ void release(DRAWBAR::Organ &organ, const AUDIO::PLUGIN::Event &event) {
 
 void press(DRAWBAR::Organ &organ, const AUDIO::PLUGIN::Event &event) {
   if (event.value <= 0) return release(organ, event);
-  if (event.index >= CORE::PHASE::PITCHES || organ.keys[event.index]) return;
+  if (event.index >= CORE::PHASE::PITCHES || organ.keys[event.index] > 0)
+    return;
   if (organ.held == 0 && organ.rows[DRAWBAR::PERCUSSION] > 0)
     CORE::ENVELOPE::strike(organ.gate, organ.percussion, CORE::ENVELOPE::FULL);
-  organ.keys[event.index] = true;
+  organ.keys[event.index] =
+    CORE::ENVELOPE::weigh(event.value, organ.rows[DRAWBAR::VELOCITY]);
   ++organ.held;
   DRAWBAR::arm(organ, event.index);
   DRAWBAR::pull(organ);

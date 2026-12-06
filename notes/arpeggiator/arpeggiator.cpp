@@ -11,6 +11,7 @@ auto create(Whole rate, Whole channels) -> void * {
   auto *arpeggio = new ARPEGGIATOR::Arpeggio{.rate = rate};
   CORE::TABLE::rest(ARPEGGIATOR::SHEET, arpeggio->rows);
   arpeggio->out = {arpeggio->notes, SOUND::PLUGIN::ROOM, 0};
+  arpeggio->clock.keyed = true;
   CORE::NOTES::sow(arpeggio->white, arpeggio->rows[ARPEGGIATOR::SEED]);
   ARPEGGIATOR::settle(*arpeggio);
   return arpeggio;
@@ -37,7 +38,8 @@ const AUDIO::PLUGIN::Plug surface = {
   {.name = "arpeggiator",
    .type = "notes",
    .surface = &surface,
-   .answer = ARPEGGIATOR::answer});
+   .answer = ARPEGGIATOR::answer,
+   .clocked = true});
 
 }  // namespace
 

@@ -18,7 +18,7 @@ void SOUND::PLUGINS::WHISPER::seed(Hiss &hiss, CORE::NOISE::Register state) {
 void SOUND::PLUGINS::WHISPER::settle(Mouth &mouth) {
   const Float *rows = mouth.rows;
   const Whole pace = mouth.rate / STRIDE;
-  mouth.gain = rows[GAIN];
+  mouth.gain = rows[GAIN] * HEADROOM;
   mouth.colour = Whole(rows[COLOUR]);
   mouth.voicing = rows[VOICING];
   mouth.hush = ::FULL - mouth.voicing;

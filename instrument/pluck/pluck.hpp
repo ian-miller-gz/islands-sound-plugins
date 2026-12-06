@@ -7,6 +7,8 @@
 
 namespace SOUND::PLUGINS::PLUCK {
 
+constexpr Float HEADROOM = 0.63f;
+
 constexpr Whole TUNE = 0;
 constexpr Whole TONE = 1;
 constexpr Whole POSITION = 2;

@@ -27,7 +27,7 @@ void SOUND::PLUGINS::WAVETABLE::render(
   for (Whole frame = 0; frame < frames; ++frame) {
     CORE::BLOCK::due(cursor, events, count, frame, land);
     const Sum sum = sound(synth);
-    const Float volume = synth.rows[VOLUME];
+    const Float volume = synth.rows[VOLUME] * HEADROOM;
     for (Whole channel = 0; channel < synth.channels; ++channel)
       lanes[channel][frame] = volume * ::side(sum, synth.channels, channel);
     const Float size = CORE::BLOCK::loudest(lanes, synth.channels, frame);

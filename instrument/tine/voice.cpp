@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 #include "voice.internal.hpp"
+#include "tine.panels.hpp"
 
 namespace {
 using namespace SOUND::PLUGINS;
@@ -39,6 +40,7 @@ const AUDIO::PLUGIN::Plug surface = {
   {.name = "tine",
    .type = "instrument",
    .voicing = SOUND::PLUGIN::POLY,
-   .surface = &surface});
+   .surface = &surface,
+   .panels = TINE::PANELS});
 
 }  // namespace

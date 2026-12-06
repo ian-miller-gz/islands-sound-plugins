@@ -8,6 +8,8 @@
 
 namespace SOUND::PLUGINS::CHIP {
 
+constexpr Float HEADROOM = 3.35f;
+
 constexpr Float LOUDEST = 15;
 constexpr Whole LOUDNESSES = 15;
 constexpr Float WIDEST = 3;
@@ -60,7 +62,7 @@ inline constexpr CORE::TABLE::Row ROWS[] = {
   {"Tune", "ct", 0, -CENTS, CENTS, 0, nullptr},
   {"Bend", "st", 0, -SEMITONES, SEMITONES, 0, nullptr},
   {"Volume", "", 0.5f, 0, 1, 0, nullptr},
-  {"Velocity", "", 0.5f, 0, 1, 0, nullptr},
+  CORE::TABLE::VELOCITY,
   {"Vibrato", "st", 0.25f, 0, DEEPEST, 0, nullptr},
   {"Rate", "Hz", 5.5f, CALMEST, QUICKEST, 0, nullptr},
   {"Delay", "s", 0.4f, 0, LONGEST, 0, nullptr},

@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 #include "voice.internal.hpp"
+#include "cymbal.panels.hpp"
 
 namespace {
 using namespace SOUND::PLUGINS;
@@ -37,6 +38,7 @@ const AUDIO::PLUGIN::Plug surface = {
   {.name = "cymbal",
    .type = "instrument",
    .voicing = SOUND::PLUGIN::MONO,
-   .surface = &surface});
+   .surface = &surface,
+   .panels = CYMBAL::PANELS});
 
 }  // namespace

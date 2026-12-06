@@ -34,7 +34,7 @@ inline constexpr CORE::TABLE::Row ROWS[] = {
   {"Delay", "ms", SHORT, 0, LONGEST, 0, nullptr},
   {"Wobble", "", GENTLE, 0, 1, 0, nullptr},
   {"Width", "", SPREAD, 0, 1, 0, nullptr},
-  {"Mix", "", EVEN, 0, 1, 0, nullptr}};
+  {"Mix", "%", EVEN, 0, 1, 0, nullptr}};
 
 inline constexpr CORE::TABLE::Sheet SHEET = CORE::TABLE::sheet(ROWS);
 static_assert(SHEET.count == PARAMETERS);

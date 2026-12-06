@@ -28,7 +28,7 @@ void SOUND::PLUGINS::DRAWBAR::render(
   for (Whole frame = 0; frame < frames; ++frame) {
     CORE::BLOCK::due(cursor, events, count, frame, land);
     const Pair pair = sound(organ);
-    const Float volume = organ.rows[VOLUME];
+    const Float volume = organ.rows[VOLUME] * HEADROOM;
     for (Whole channel = 0; channel < organ.channels; ++channel)
       lanes[channel][frame] = volume * ::side(pair, organ.channels, channel);
     const Float size = CORE::BLOCK::loudest(lanes, organ.channels, frame);

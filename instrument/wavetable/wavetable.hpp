@@ -9,6 +9,8 @@
 
 namespace SOUND::PLUGINS::WAVETABLE {
 
+constexpr Float HEADROOM = 1.43f;
+
 constexpr Whole FRAMES = 64;
 constexpr Float LAST = Float(FRAMES - 1);
 constexpr Float CENTS = 200;
@@ -45,7 +47,7 @@ inline constexpr CORE::TABLE::Row ROWS[] = {
   {"Position2", "", OPENED, 0, LAST, 0, nullptr},
   {"Interval", "st", 0, -INTERVALS, INTERVALS, SEMITONE, nullptr},
   {"Detune", "ct", 7, -BEATING, BEATING, 0, nullptr},
-  {"Mix", "", 0.5f, 0, 1, 0, nullptr},
+  {"Mix", "%", 0.5f, 0, 1, 0, nullptr},
   {"Sweep", "", SWEPT, -LAST, LAST, 0, nullptr},
   {"Scan", "", 0, 0, LAST, 0, nullptr},
   {"Rate", "Hz", 0.5f, SLOWEST, FASTEST, 0, nullptr},
@@ -63,7 +65,7 @@ inline constexpr CORE::TABLE::Row ROWS[] = {
   {"Decay2", "s", 0.8f, QUICKEST, LONGEST, 0, nullptr},
   {"Sustain2", "", 0.7f, 0, 1, 0, nullptr},
   {"Release2", "s", 0.5f, QUICKEST, LONGEST, 0, nullptr},
-  {"Velocity", "", 0.5f, 0, 1, 0, nullptr},
+  CORE::TABLE::VELOCITY,
   {"Glide", "s", 0, 0, GLIDING, 0, nullptr},
   {"Volume", "", 0.5f, 0, 1, 0, nullptr},
   {"Unison", "", PAIR, SINGLE, STACK, STACKS, UNISONS},

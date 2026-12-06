@@ -51,6 +51,10 @@ auto SOUND::PLUGINS::SURFACES::speak(
   void *instance, const String &device, Whole) -> Flag {
   if (instance == nullptr || device.empty()) return false;
   auto &out = *static_cast<Midiout *>(instance);
+  if (out.output != MIDI::OUTPUT::NONE) {
+    SURFACES::ended(out);
+    MIDI::OUTPUT::remove(out.output);
+  }
   out.output = MIDI::OUTPUT::create(device);
   return out.output != MIDI::OUTPUT::NONE;
 }

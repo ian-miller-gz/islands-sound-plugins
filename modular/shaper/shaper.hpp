@@ -50,9 +50,9 @@ static_assert(std::size(FACTORS) == QUALITIES);
 inline constexpr CORE::TABLE::Row ROWS[] = {
   {"Curve", "", SOFT, SOFT, CHEBYSHEV, CHEBYSHEV, LABELS},
   {"Drive", "dB", 12, 0, LOUDEST, 0, nullptr},
-  {"Bits", "", 8, FEWEST, MOST, 0, nullptr},
+  {"Bits", "", 8, FEWEST, MOST, Whole(MOST - FEWEST), nullptr},
   {"Rate", "Hz", 8000, SLOWEST, FASTEST, 0, nullptr},
-  {"Mix", "", 1, 0, 1, 0, nullptr},
+  {"Mix", "%", 1, 0, 1, 0, nullptr},
   {"Bias", "", 0, -1, 1, 0, nullptr},
   {"Even", "", 0.5f, 0, 1, 0, nullptr},
   {"Odd", "", 0.5f, 0, 1, 0, nullptr},

@@ -1,6 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
-#include <cstdio>
-
+#include "../../core/table/table.hpp"
 #include "delay.hpp"
 
 namespace {
@@ -59,9 +58,9 @@ auto SOUND::PLUGINS::DELAY::clamped(Whole index, Float value) -> Float {
 auto SOUND::PLUGINS::DELAY::notation(Whole index, Float value) -> String {
   Row found;
   if (!::row(index, found)) return {};
-  char text[32];
-  std::snprintf(text, sizeof(text), "%.3f%s", double(value), found.unit);
-  return text;
+  const Flag whole = found.most >= CORE::TABLE::COARSE ||
+                     String(found.unit) == CORE::TABLE::PERCENTS;
+  return CORE::TABLE::figure(value, whole, found.unit);
 }
 
 auto SOUND::PLUGINS::DELAY::label(Whole index) -> String {

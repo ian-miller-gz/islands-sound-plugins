@@ -14,7 +14,7 @@ void SOUND::PLUGINS::PLUCK::render(
   for (Whole frame = 0; frame < frames; ++frame) {
     CORE::BLOCK::due(cursor, events, count, frame, land);
     const CORE::STEREO::Pair pair = sound(synth);
-    const Float volume = synth.rows[VOLUME];
+    const Float volume = synth.rows[VOLUME] * HEADROOM;
     CORE::STEREO::pour(
       lanes, synth.channels, frame, {pair.left * volume, pair.right * volume});
     const Float size = CORE::BLOCK::loudest(lanes, synth.channels, frame);

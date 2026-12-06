@@ -51,13 +51,14 @@ auto gain(Float degree) -> Float {
 
 auto sound(DRAWBAR::Organ &organ, Whole pitch, Integer harmonic) -> Float {
   const Integer key = Integer(pitch);
+  const Float weight = organ.keys[pitch];
   Float drawn = 0;
   for (Whole bar = 0; bar < DRAWBAR::BARS; ++bar) {
     if (!DRAWBAR::closed(organ, pitch, bar)) continue;
-    organ.targets[::fold(key + OFFSETS[bar])] += organ.gains[bar];
-    drawn += organ.gains[bar];
+    organ.targets[::fold(key + OFFSETS[bar])] += organ.gains[bar] * weight;
+    drawn += organ.gains[bar] * weight;
   }
-  organ.strikes[::fold(key + harmonic)] += UNIT;
+  organ.strikes[::fold(key + harmonic)] += weight;
   return drawn;
 }
 
@@ -89,7 +90,7 @@ void SOUND::PLUGINS::DRAWBAR::pull(Organ &organ) {
   const Integer harmonic = ::HARMONICS[organ.rows[HARMONIC] > 0 ? 1 : 0];
   Float drawn = 0;
   for (Whole pitch = 0; pitch < CORE::PHASE::PITCHES; ++pitch)
-    if (organ.keys[pitch]) drawn += ::sound(organ, pitch, harmonic);
+    if (organ.keys[pitch] > 0) drawn += ::sound(organ, pitch, harmonic);
   leak(organ);
   ::load(organ, drawn);
 }

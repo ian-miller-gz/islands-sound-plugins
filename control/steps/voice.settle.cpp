@@ -34,6 +34,10 @@ void SOUND::PLUGINS::STEPS::run(Sequencer &sequencer, Whole frame) {
 
 void SOUND::PLUGINS::STEPS::apply(
   Sequencer &sequencer, const AUDIO::PLUGIN::Event &event) {
+  if (CORE::CLOCK::heard(sequencer.clock, event)) {
+    if (!sequencer.clock.rolling) silence(sequencer, event.offset);
+    return settle(sequencer);
+  }
   if (event.kind == AUDIO::PLUGIN::Event::NOTE_ON && event.value > 0) {
     silence(sequencer, event.offset);
     return CORE::CLOCK::reset(sequencer.clock);

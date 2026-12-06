@@ -21,6 +21,7 @@ constexpr Whole LEAKAGE = 21;
 constexpr Whole LOADING = 22;
 constexpr Whole SAG = 23;
 constexpr Whole REVERB = 24;
-constexpr Whole PARAMETERS = 25;
+constexpr Whole VELOCITY = 25;
+constexpr Whole PARAMETERS = 26;
 
 }  // namespace SOUND::PLUGINS::DRAWBAR

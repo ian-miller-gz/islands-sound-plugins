@@ -8,7 +8,7 @@ constexpr Whole STEPS = 0;
 constexpr Whole PARAMETERS = 1;
 constexpr Float LEAST = -24.0f;
 constexpr Float MOST = 24.0f;
-constexpr Float RESTING = 7.0f;
+constexpr Float RESTING = 0.0f;
 
 constexpr Whole HIGHEST = 127;
 

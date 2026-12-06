@@ -32,7 +32,7 @@ void SOUND::PLUGINS::VOWEL::seat(Singer &singer, Whole at) {
 
 void SOUND::PLUGINS::VOWEL::settle(Singer &singer) {
   const Float *rows = singer.rows;
-  singer.gain = rows[GAIN];
+  singer.gain = rows[GAIN] * HEADROOM;
   singer.envelope = CORE::ENVELOPE::ADSR::create(
     rows[ATTACK], rows[DECAY], rows[SUSTAIN], rows[RELEASE]);
   singer.envelope.depth = CORE::ENVELOPE::FULL;

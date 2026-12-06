@@ -17,7 +17,7 @@ inline constexpr CORE::TABLE::Row ROWS[] = {
   {"Hold", "", 0, 0, 1, 1, nullptr},
   {"Size", "ms", 250, 20, LONGEST, 0, nullptr},
   {"Decay", "s", 20, 0.5f, 60, 0, nullptr},
-  {"Mix", "", 0.5f, 0, 1, 0, nullptr}};
+  {"Mix", "%", 0.5f, 0, 1, 0, nullptr}};
 
 inline constexpr CORE::TABLE::Sheet SHEET = CORE::TABLE::sheet(ROWS);
 static_assert(SHEET.count == PARAMETERS);

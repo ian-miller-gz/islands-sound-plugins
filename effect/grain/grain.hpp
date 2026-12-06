@@ -22,8 +22,8 @@ inline constexpr CORE::TABLE::Row ROWS[] = {
   {"Density", "Hz", 20, 1, 100, 0, nullptr},
   {"Pitch", "st", 0, -OCTAVES, OCTAVES, Whole(OCTAVES * 2), nullptr},
   {"Spray", "ms", 100, 0, WIDEST, 0, nullptr},
-  {"Feedback", "", 0.2f, 0, 0.95f, 0, nullptr},
-  {"Mix", "", 0.5f, 0, 1, 0, nullptr}};
+  {"Feedback", "%", 0.2f, 0, 0.95f, 0, nullptr},
+  {"Mix", "%", 0.5f, 0, 1, 0, nullptr}};
 
 inline constexpr CORE::TABLE::Sheet SHEET = CORE::TABLE::sheet(ROWS);
 static_assert(SHEET.count == PARAMETERS);

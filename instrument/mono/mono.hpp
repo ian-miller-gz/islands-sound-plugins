@@ -8,6 +8,8 @@
 
 namespace SOUND::PLUGINS::MONO {
 
+constexpr Float HEADROOM = 1.7f;
+
 constexpr Whole FEET = 3;
 constexpr Whole THREEWAY = 2;
 constexpr Whole FOURWAY = 3;
@@ -62,7 +64,7 @@ inline constexpr CORE::TABLE::Row ROWS[] = {
   {"Trigger", "", 2, 0, THREEWAY, THREEWAY, TRIGGERS},
   {"Amplifier", "", 0, 0, 1, 1, AMPLIFIERS},
   {"Volume", "", 0.5f, 0, 1, 0, nullptr},
-  {"Velocity", "", 0.5f, 0, 1, 0, nullptr},
+  CORE::TABLE::VELOCITY,
   {"Touch", "oct", 1, 0, DEPTH, 0, nullptr},
   {"Drift", "ct", 3, 0, WANDER, 0, nullptr}};
 static_assert(std::size(ROWS) == PARAMETERS);

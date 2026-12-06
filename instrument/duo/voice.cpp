@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 #include "voice.internal.hpp"
+#include "duo.panels.hpp"
 
 namespace {
 using namespace SOUND::PLUGINS;
@@ -35,6 +36,10 @@ const AUDIO::PLUGIN::Plug surface = {
   .outs = {{AUDIO::PLUGIN::Port::AUDIO}}};
 
 [[maybe_unused]] const Flag offered = SOUND::PLUGIN::offer(
-  {.name = "duo", .type = "instrument", .voicing = "duo", .surface = &surface});
+  {.name = "duo",
+   .type = "instrument",
+   .voicing = "duo",
+   .surface = &surface,
+   .panels = DUO::PANELS});
 
 }  // namespace

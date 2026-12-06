@@ -11,8 +11,8 @@ constexpr Float LENGTH = 2;
 constexpr Float KEY = 60;
 constexpr Float BRIGHT = 6000;
 constexpr Float DARK = 1500;
-constexpr Float LOUD = 0.5f;
-constexpr Float QUIET = 0.15f;
+constexpr Float LOUD = 0.33f;
+constexpr Float QUIET = 0.1f;
 constexpr Float HALF = 0.5f;
 constexpr Float OPEN = 0;
 

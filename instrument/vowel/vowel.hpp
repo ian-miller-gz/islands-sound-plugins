@@ -8,6 +8,8 @@
 
 namespace SOUND::PLUGINS::VOWEL {
 
+constexpr Float HEADROOM = 1.57f;
+
 constexpr Whole GAIN = 0;
 constexpr Whole VOWEL = 1;
 constexpr Whole MORPH = 2;

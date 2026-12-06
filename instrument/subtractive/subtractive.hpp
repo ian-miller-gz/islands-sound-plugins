@@ -7,6 +7,8 @@
 
 namespace SOUND::PLUGINS::SUBTRACTIVE {
 
+constexpr Float HEADROOM = 0.42f;
+
 constexpr Whole VOICES = 8;
 constexpr Whole OSCILLATORS = 2;
 

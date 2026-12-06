@@ -5,6 +5,8 @@
 
 namespace SOUND::PLUGINS::CLAP {
 
+constexpr Float HEADROOM = 1.5f;
+
 constexpr Whole SPREAD = 0;
 constexpr Whole DECAY = 1;
 constexpr Whole TONE = 2;

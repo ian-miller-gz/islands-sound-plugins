@@ -16,11 +16,12 @@ constexpr Whole SHAPES[] = {CORE::OSCILLATOR::SAW, CORE::OSCILLATOR::PULSE};
 static_assert(std::size(SHAPES) == std::size(BULL::WAVES));
 
 void contour(
-  BULL::Contour &contour, const CORE::ENVELOPE::Envelope &envelope,
+  BULL::Contour &contour, const CORE::ENVELOPE::Envelope &envelope, Float depth,
   Whole rate) {
   contour.envelope = envelope;
   contour.envelope.curve = CORE::ENVELOPE::EXPONENTIAL;
   contour.envelope.trigger = CORE::ENVELOPE::RESUME;
+  contour.envelope.depth = depth;
   CORE::ENVELOPE::shape(contour.envelope, rate);
 }
 
@@ -42,8 +43,8 @@ void SOUND::PLUGINS::BULL::settle(Synth &synth) {
   synth.beat = CORE::PHASE::ratio(chain[BEAT]);
   ::contour(
     synth.filter, CORE::ENVELOPE::AD::create(chain[SWEEP], chain[CLOSE]),
-    synth.rate);
-  ::contour(synth.loudness, ::loudness(chain), synth.rate);
+    chain[VELOCITY], synth.rate);
+  ::contour(synth.loudness, ::loudness(chain), chain[VELOCITY], synth.rate);
   synth.allocator.glide.time = chain[GLIDE];
   CORE::VOICE::settle(synth.allocator, synth.rate);
   CORE::SHAPER::settle(synth.blocker, ::BLOCKED, synth.rate);

@@ -37,7 +37,7 @@ inline constexpr CORE::TABLE::Row ROWS[] = {
   {"Bend", "st", 0, -SEMITONES, SEMITONES, 0, nullptr},
   {"Glide", "s", 0, 0, LONGEST, 0, nullptr},
   {"Modulation", "", 0, 0, 1, 0, nullptr},
-  {"Mix", "", 0, 0, 1, 0, nullptr},
+  {"Mix", "%", 0, 0, 1, 0, nullptr},
   {"Pitch", "", 1, 0, 1, 1, nullptr},
   {"Filter", "", 0, 0, 1, 1, nullptr},
   {"Range1", "", 3, 0, FEET, FEET, RANGES},
@@ -68,7 +68,7 @@ inline constexpr CORE::TABLE::Row ROWS[] = {
   {"Release", "", 1, 0, 1, 1, nullptr},
   {"Volume", "", 0.5f, 0, 1, 0, nullptr},
   {"Bass", "", 0.5f, 0, 1, 0, nullptr},
-  {"Velocity", "", 0.5f, 0, 1, 0, nullptr},
+  CORE::TABLE::VELOCITY,
   {"Touch", "oct", 1, 0, REACH, 0, nullptr},
   {"Drift", "ct", 3, 0, WANDER, 0, nullptr}};
 static_assert(std::size(ROWS) == PARAMETERS);

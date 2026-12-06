@@ -58,5 +58,5 @@ auto play(SUBTRACTIVE::Synth &synth, Whole at) -> Float {
 auto SOUND::PLUGINS::SUBTRACTIVE::sound(Synth &synth) -> Float {
   Float sum = 0;
   for (Whole at = 0; at < VOICES; ++at) sum += ::play(synth, at);
-  return sum * synth.rows[GAIN];
+  return sum * synth.rows[GAIN] * HEADROOM;
 }

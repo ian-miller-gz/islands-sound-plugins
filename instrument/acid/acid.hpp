@@ -7,6 +7,8 @@
 
 namespace SOUND::PLUGINS::ACID {
 
+constexpr Float HEADROOM = 1.35f;
+
 constexpr Whole TUNE = 0;
 constexpr Whole WAVE = 1;
 constexpr Whole CUTOFF = 2;
@@ -19,7 +21,8 @@ constexpr Whole VOLUME = 8;
 constexpr Whole FILTER = 9;
 constexpr Whole SNAP = 10;
 constexpr Whole DRIVE = 11;
-constexpr Whole PARAMETERS = 12;
+constexpr Whole VELOCITY = 12;
+constexpr Whole PARAMETERS = 13;
 
 constexpr Float SEMITONES = 12;
 constexpr Float OCTAVES = 5;
@@ -48,7 +51,8 @@ inline constexpr CORE::TABLE::Row ROWS[] = {
   {"Volume", "", 0.5f, 0, 1, 0, nullptr},
   {"Filter", "", 1, 0, 1, 1, FILTERS},
   {"Snap", "s", SHORTEST, BRIEFEST, LINGERING, 0, nullptr},
-  {"Drive", "", 1.5f, 1, OVERDRIVE, 0, nullptr}};
+  {"Drive", "", 1.5f, 1, OVERDRIVE, 0, nullptr},
+  CORE::TABLE::VELOCITY};
 static_assert(std::size(ROWS) == PARAMETERS);
 
 inline constexpr CORE::TABLE::Sheet SHEET = CORE::TABLE::sheet(ROWS);

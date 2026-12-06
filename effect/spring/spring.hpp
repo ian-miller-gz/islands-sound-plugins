@@ -13,7 +13,7 @@ constexpr Whole PARAMETERS = 3;
 inline constexpr CORE::TABLE::Row ROWS[] = {
   {"Tension", "", 0.5f, 0, 1, 0, nullptr},
   {"Decay", "s", 1.5f, 0.2f, 6, 0, nullptr},
-  {"Mix", "", 0.3f, 0, 1, 0, nullptr}};
+  {"Mix", "%", 0.3f, 0, 1, 0, nullptr}};
 
 inline constexpr CORE::TABLE::Sheet SHEET = CORE::TABLE::sheet(ROWS);
 static_assert(SHEET.count == PARAMETERS);

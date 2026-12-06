@@ -13,9 +13,9 @@ constexpr Whole PARAMETERS = 4;
 
 inline constexpr CORE::TABLE::Row ROWS[] = {
   {"Time", "ms", 375, 10, 1000, 0, nullptr},
-  {"Feedback", "", 0.5f, 0, 0.95f, 0, nullptr},
+  {"Feedback", "%", 0.5f, 0, 0.95f, 0, nullptr},
   {"Width", "", 1, 0, 1, 0, nullptr},
-  {"Mix", "", 0.35f, 0, 1, 0, nullptr}};
+  {"Mix", "%", 0.35f, 0, 1, 0, nullptr}};
 
 inline constexpr CORE::TABLE::Sheet SHEET = CORE::TABLE::sheet(ROWS);
 static_assert(SHEET.count == PARAMETERS);

@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 #include "voice.internal.hpp"
+#include "multimode.panels.hpp"
 
 namespace {
 using namespace SOUND::PLUGINS;
@@ -40,6 +41,7 @@ const AUDIO::PLUGIN::Plug surface = {
   {.name = "multimode",
    .type = "instrument",
    .voicing = SOUND::PLUGIN::POLY,
-   .surface = &surface});
+   .surface = &surface,
+   .panels = MULTIMODE::PANELS});
 
 }  // namespace

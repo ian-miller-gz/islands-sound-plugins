@@ -15,6 +15,10 @@ struct Clock {
   Float left = 0;
   Whole step = 0;
   Flag running = false;
+  Flag hosted = false, rolling = false;
+  Flag keyed = false;
+  Float tempo = 0;
+  Float division = 0;
 };
 
 struct Edge {
@@ -26,6 +30,10 @@ auto frames(Float tempo, Float division, Whole rate) -> Float;
 void settle(Clock &clock, Float tempo, Float division, Float swing, Whole rate);
 auto length(const Clock &clock, Whole step) -> Float;
 auto position(const Clock &clock) -> Float;
+
+auto heard(Clock &clock, const AUDIO::PLUGIN::Event &event) -> Flag;
+
+auto paced(const Clock &clock, Float own) -> Float;
 
 void run(Clock &clock);
 void stop(Clock &clock);

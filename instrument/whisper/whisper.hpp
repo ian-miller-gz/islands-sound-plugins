@@ -8,6 +8,8 @@
 
 namespace SOUND::PLUGINS::WHISPER {
 
+constexpr Float HEADROOM = 0.26f;
+
 constexpr Whole GAIN = 0;
 constexpr Whole COLOUR = 1;
 constexpr Whole VOWEL = 2;

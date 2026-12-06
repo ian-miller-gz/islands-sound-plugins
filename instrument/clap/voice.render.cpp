@@ -7,7 +7,7 @@ void SOUND::PLUGINS::CLAP::render(
   CORE::BLOCK::denormals();
   auto &voice = *static_cast<Voice *>(instance);
   const auto sound = [&voice] {
-    return CORE::PERCUSSION::tick(voice.clap) * voice.rows[LEVEL];
+    return CORE::PERCUSSION::tick(voice.clap) * voice.rows[LEVEL] * HEADROOM;
   };
   const auto take = [&voice](const AUDIO::PLUGIN::Event &event) {
     apply(voice, event);

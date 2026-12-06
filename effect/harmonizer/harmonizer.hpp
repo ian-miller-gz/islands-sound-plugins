@@ -37,7 +37,7 @@ inline constexpr CORE::TABLE::Row ROWS[] = {
   {"Key", "", MIDDLE, 0, Float(HIGHEST), HIGHEST, nullptr},
   {"Retune", "ms", BRISK, 0, SLOWEST, 0, nullptr},
   {"Formant", "", 1, 0, 1, 1, nullptr},
-  {"Dry", "", 1, 0, 1, 0, nullptr},
+  {"Dry", "%", 1, 0, 1, 0, nullptr},
   {"Level1", "", LOUD, 0, 1, 0, nullptr},
   {"Level2", "", LOUD, 0, 1, 0, nullptr},
   {"Level3", "", LOUD, 0, 1, 0, nullptr},

@@ -61,7 +61,7 @@ inline constexpr CORE::TABLE::Row REST[] = {
   {"Pitch", "ct", 0, 0, OCTAVE, 0, nullptr},
   {"Amplitude", "", 0, 0, 1, 0, nullptr},
   {"Sync", "", 1, 0, 1, 1, nullptr},
-  {"Velocity", "", 0.5f, 0, 1, 0, nullptr},
+  CORE::TABLE::VELOCITY,
   {"Tune", "ct", 0, -CENTS, CENTS, 0, nullptr},
   {"Bend", "st", 0, -SEMITONES, SEMITONES, 0, nullptr},
   {"Volume", "", 0.5f, 0, 1, 0, nullptr}};

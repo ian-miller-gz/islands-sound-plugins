@@ -39,12 +39,17 @@ const AUDIO::PLUGIN::Plug surface = {
   .outs = {{AUDIO::PLUGIN::Port::AUDIO}}};
 
 [[maybe_unused]] const Flag offered = SOUND::PLUGIN::offer(
-  {.name = "autopan", .type = "effect", .surface = &surface});
+  {.name = "autopan",
+   .type = "effect",
+   .surface = &surface,
+   .clocked = true});
 
 }  // namespace
 
 void SOUND::PLUGINS::AUTOPAN::apply(
   Effect &effect, const AUDIO::PLUGIN::Event &event) {
+  if (event.kind == AUDIO::PLUGIN::Event::TRANSPORT)
+    return hosted(effect, event);
   if (event.kind != AUDIO::PLUGIN::Event::CONTROLLER) return;
   if (event.index >= PARAMETERS) return;
   effect.rows[event.index] =

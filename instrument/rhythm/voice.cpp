@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 #include "voice.internal.hpp"
+#include "rhythm.panels.hpp"
 
 namespace {
 using namespace SOUND::PLUGINS;
@@ -37,6 +38,8 @@ const AUDIO::PLUGIN::Plug surface = {
   {.name = "rhythm",
    .type = "instrument",
    .voicing = SOUND::PLUGIN::POLY,
-   .surface = &surface});
+   .surface = &surface,
+   .panels = RHYTHM::PANELS,
+   .clocked = true});
 
 }  // namespace

@@ -22,7 +22,7 @@ static_assert(sizeof(SHAPES) / sizeof(SHAPES[0]) == WAVES);
 inline constexpr CORE::TABLE::Row ROWS[] = {
   {"Frequency", "Hz", 440, 1, 5000, 0, nullptr},
   {"Wave", "", SINE, SINE, SQUARE, WAVES - 1, SHAPES},
-  {"Mix", "", 1, 0, 1, 0, nullptr}};
+  {"Mix", "%", 1, 0, 1, 0, nullptr}};
 
 inline constexpr CORE::TABLE::Sheet SHEET = CORE::TABLE::sheet(ROWS);
 static_assert(SHEET.count == PARAMETERS);

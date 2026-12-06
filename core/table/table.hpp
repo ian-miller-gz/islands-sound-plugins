@@ -24,7 +24,13 @@ constexpr auto sheet(const Row (&rows)[COUNT]) -> Sheet {
   return {rows, COUNT};
 }
 
+inline constexpr Row VELOCITY = {"Velocity", "", 0.5f, 0, 1, 0, nullptr};
+
 constexpr Float COARSE = 100;
+constexpr Float FEW = 10;
+constexpr Float SHARE = 2;
+constexpr Float PERCENT = 100;
+constexpr STRING::Hot PERCENTS = "%";
 constexpr Whole DIGITS = 24;
 
 auto found(const Sheet &sheet, Whole index) -> const Row *;
@@ -32,6 +38,7 @@ auto label(const Sheet &sheet, Whole index) -> String;
 auto resting(const Sheet &sheet, Whole index) -> Float;
 auto clamped(const Sheet &sheet, Whole index, Float value) -> Float;
 auto notation(const Sheet &sheet, Whole index, Float value) -> String;
+auto figure(Float value, Flag whole, STRING::Hot unit) -> String;
 auto control(const Sheet &sheet, Whole index, AUDIO::PLUGIN::Control &out)
   -> Flag;
 void rest(const Sheet &sheet, Float *rows);

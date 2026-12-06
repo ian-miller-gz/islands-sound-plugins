@@ -46,7 +46,8 @@ inline constexpr CORE::TABLE::Row ROWS[] = {
   {"Decay", "s", 1, QUICKEST, SLOWEST, 0, nullptr},
   {"Sustain", "", 1, 0, 1, 1, nullptr},
   {"Drive", "", 1, 1, OVERLOAD, 0, nullptr},
-  {"Volume", "", 0.5f, 0, 1, 0, nullptr}};
+  {"Volume", "", 0.5f, 0, 1, 0, nullptr},
+  CORE::TABLE::VELOCITY};
 static_assert(std::size(ROWS) == PARAMETERS);
 
 inline constexpr CORE::TABLE::Sheet SHEET = CORE::TABLE::sheet(ROWS);

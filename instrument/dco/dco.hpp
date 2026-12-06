@@ -8,6 +8,8 @@
 
 namespace SOUND::PLUGINS::DCO {
 
+constexpr Float HEADROOM = 0.47f;
+
 constexpr Float CENTS = 200;
 constexpr Float SEMITONES = 12;
 constexpr Float OCTAVES = 5;
@@ -61,7 +63,7 @@ inline constexpr CORE::TABLE::Row ROWS[] = {
   {"Volume", "", 0.5f, 0, 1, 0, nullptr},
   {"Assign", "", 0, 0, THREEWAY, THREEWAY, ASSIGNS},
   {"Glide", "s", 0, 0, SLIDE, 0, nullptr},
-  {"Velocity", "", 0.5f, 0, 1, 0, nullptr},
+  CORE::TABLE::VELOCITY,
   {"Touch", "oct", 1, 0, DEPTH, 0, nullptr},
   {"Drift", "ct", 3, 0, WANDER, 0, nullptr},
   {"Trim", "", 0.3f, 0, 1, 0, nullptr}};

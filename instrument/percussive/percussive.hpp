@@ -5,6 +5,8 @@
 
 namespace SOUND::PLUGINS::PERCUSSIVE {
 
+constexpr Float HEADROOM = 0.47f;
+
 enum Slot : Whole { KICK, SNARE, CLOSED, OPEN, TOM, SLOTS };
 
 enum Knob : Whole { LEVEL, DECAY, KNOBS };

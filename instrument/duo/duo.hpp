@@ -8,6 +8,8 @@
 
 namespace SOUND::PLUGINS::DUO {
 
+constexpr Float HEADROOM = 1.51f;
+
 constexpr Float CENTS = 200;
 constexpr Float DETUNE = 100;
 constexpr Float SEMITONES = 12;
@@ -57,7 +59,7 @@ inline constexpr CORE::TABLE::Row ROWS[] = {
   {"Colour", "", 0, 0, 1, 1, COLOURS},
   {"Rate", "Hz", 5, SLOWEST, FASTEST, 0, nullptr},
   {"Vibrato", "st", 0, 0, SEMITONES, 0, nullptr},
-  {"Mix", "", 1, 0, 1, 0, nullptr},
+  {"Mix", "%", 1, 0, 1, 0, nullptr},
   {"Clock", "", 0, 0, 1, 1, CLOCKS},
   {"Lag", "s", 0, 0, 1, 0, nullptr},
   {"Sample", "st", 0, 0, SEMITONES, 0, nullptr},
@@ -80,7 +82,7 @@ inline constexpr CORE::TABLE::Row ROWS[] = {
   {"Repeat", "", 0, 0, 1, 1, nullptr},
   {"Volume", "", 0.5f, 0, 1, 0, nullptr},
   {"Drive", "", 0, 0, 1, 1, nullptr},
-  {"Velocity", "", 0.5f, 0, 1, 0, nullptr},
+  CORE::TABLE::VELOCITY,
   {"Touch", "oct", 1, 0, DEPTH, 0, nullptr},
   {"Drift", "ct", 3, 0, WANDER, 0, nullptr},
   {"Trim", "", 0.3f, 0, 1, 0, nullptr}};

@@ -8,6 +8,8 @@
 
 namespace SOUND::PLUGINS::DRAWBAR {
 
+constexpr Float HEADROOM = 1.32f;
+
 constexpr Float PULLED = 8;
 constexpr Whole DEGREE = 8;
 constexpr Float CENTS = 100;
@@ -60,7 +62,8 @@ inline constexpr CORE::TABLE::Row ROWS[] = {
   {"Leakage", "", BLEED, 0, 1, 0, nullptr},
   {"Loading", "", BURDEN, 0, 1, 0, nullptr},
   {"Sag", "", SAGGING, 0, 1, 0, nullptr},
-  {"Reverb", "", WET, 0, 1, 0, nullptr}};
+  {"Reverb", "", WET, 0, 1, 0, nullptr},
+  CORE::TABLE::VELOCITY};
 static_assert(std::size(ROWS) == PARAMETERS);
 
 inline constexpr CORE::TABLE::Sheet SHEET = CORE::TABLE::sheet(ROWS);

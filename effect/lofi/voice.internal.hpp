@@ -25,6 +25,7 @@ struct Strip {
   CORE::FILTER::Biquad after;
   CORE::SHAPER::Crusher crusher;
   CORE::NOISE::White white;
+  Float riding = 0;
 };
 
 struct Effect {

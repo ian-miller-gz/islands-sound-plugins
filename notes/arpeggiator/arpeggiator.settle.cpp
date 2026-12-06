@@ -38,6 +38,12 @@ void turn(ARPEGGIATOR::Arpeggio &arpeggio, const AUDIO::PLUGIN::Event &event) {
   ARPEGGIATOR::settle(arpeggio);
 }
 
+void hosted(ARPEGGIATOR::Arpeggio &arpeggio, const AUDIO::PLUGIN::Event &event) {
+  if (event.index == SOUND::PLUGIN::TRANSPORT::POSITION) return;
+  CORE::CLOCK::heard(arpeggio.clock, event);
+  ARPEGGIATOR::settle(arpeggio);
+}
+
 }  // namespace
 
 void SOUND::PLUGINS::ARPEGGIATOR::settle(Arpeggio &arpeggio) {
@@ -48,6 +54,8 @@ void SOUND::PLUGINS::ARPEGGIATOR::settle(Arpeggio &arpeggio) {
 
 void SOUND::PLUGINS::ARPEGGIATOR::apply(
   Arpeggio &arpeggio, const AUDIO::PLUGIN::Event &event) {
+  if (event.kind == AUDIO::PLUGIN::Event::TRANSPORT)
+    return ::hosted(arpeggio, event);
   if (event.kind == AUDIO::PLUGIN::Event::CONTROLLER)
     return ::turn(arpeggio, event);
   const Flag struck = CORE::NOTES::struck(event);

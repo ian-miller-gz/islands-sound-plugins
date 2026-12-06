@@ -8,6 +8,8 @@
 
 namespace SOUND::PLUGINS::MULTIMODE {
 
+constexpr Float HEADROOM = 0.27f;
+
 constexpr Whole VOICES = 8;
 constexpr Float CENTS = 200;
 constexpr Float DETUNING = 50;
@@ -64,7 +66,7 @@ inline constexpr CORE::TABLE::Row ROWS[] = {
   {"Volume", "", 0.5f, 0, 1, 0, nullptr},
   {"Voices", "", VOICES, 1, VOICES, VOICES - 1, nullptr},
   {"Saturation", "", 0.25f, 0, 1, 0, nullptr},
-  {"Velocity", "", 0.5f, 0, 1, 0, nullptr},
+  CORE::TABLE::VELOCITY,
   {"Touch", "oct", 1, 0, DEPTH, 0, nullptr},
   {"Drift", "ct", 3, 0, WANDER, 0, nullptr},
   {"Trim", "", 0.3f, 0, 1, 0, nullptr}};

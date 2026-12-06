@@ -8,6 +8,8 @@
 
 namespace SOUND::PLUGINS::SUPERSAW {
 
+constexpr Float HEADROOM = 0.68f;
+
 constexpr Float CENTS = 200;
 constexpr Float SEMITONES = 12;
 constexpr Float OCTAVES = 5;
@@ -35,7 +37,7 @@ inline constexpr CORE::TABLE::Row ROWS[] = {
   {"Tune", "ct", 0, -CENTS, CENTS, 0, nullptr},
   {"Bend", "st", 0, -SEMITONES, SEMITONES, 0, nullptr},
   {"Detune", "", 0.5f, 0, 1, 0, nullptr},
-  {"Mix", "", 0.6f, 0, 1, 0, nullptr},
+  {"Mix", "%", 0.6f, 0, 1, 0, nullptr},
   {"Cutoff", "Hz", 6000, LOWEST, HIGHEST, 0, nullptr},
   {"Resonance", "", 0.1f, 0, 1, 0, nullptr},
   {"Envelope", "oct", 1, 0, OCTAVES, 0, nullptr},
@@ -58,7 +60,7 @@ inline constexpr CORE::TABLE::Row ROWS[] = {
   {"Vibrato", "st", 0, 0, SEMITONES, 0, nullptr},
   {"Wobble", "oct", 0, 0, SWEEP, 0, nullptr},
   {"Mode", "", 0, 0, CHOICE, CHOICES, MODES},
-  {"Velocity", "", 0.5f, 0, 1, 0, nullptr},
+  CORE::TABLE::VELOCITY,
   {"Touch", "oct", 1, 0, SWEEP, 0, nullptr},
   {"Chorus", "", 0.3f, 0, 1, 0, nullptr}};
 static_assert(std::size(ROWS) == PARAMETERS);

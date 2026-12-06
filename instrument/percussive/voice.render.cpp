@@ -18,7 +18,7 @@ auto SOUND::PLUGINS::PERCUSSIVE::sound(Machine &machine) -> Float {
   for (Whole slot = 0; slot < SLOTS; ++slot)
     sum += CORE::PERCUSSION::tick(machine.pads[slot]) * ::faded(machine, slot) *
            machine.rows[place(slot, LEVEL)];
-  return sum * machine.rows[GAIN];
+  return sum * machine.rows[GAIN] * HEADROOM;
 }
 
 void SOUND::PLUGINS::PERCUSSIVE::render(

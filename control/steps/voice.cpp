@@ -36,6 +36,7 @@ const AUDIO::PLUGIN::Plug surface = {
   {.name = "steps",
    .type = "control",
    .surface = &surface,
-   .answer = STEPS::answer});
+   .answer = STEPS::answer,
+   .clocked = true});
 
 }  // namespace

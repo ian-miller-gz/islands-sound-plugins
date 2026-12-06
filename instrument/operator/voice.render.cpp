@@ -13,7 +13,7 @@ void SOUND::PLUGINS::OPERATOR::render(
   Float peak = 0;
   for (Whole frame = 0; frame < frames; ++frame) {
     CORE::BLOCK::due(cursor, events, count, frame, land);
-    const Float sample = sound(synth) * synth.rows[VOLUME];
+    const Float sample = sound(synth) * synth.rows[VOLUME] * HEADROOM;
     for (Whole channel = 0; channel < synth.channels; ++channel)
       lanes[channel][frame] = sample;
     const Float size = CORE::BLOCK::magnitude(sample);

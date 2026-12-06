@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
-#include <cstdio>
+#include <cmath>
+#include <cstring>
 
 #include "table.hpp"
 
@@ -18,6 +19,20 @@ auto place(const TABLE::Row &row, Float value) -> Whole {
   const Float places = (value - row.least) / span + 0.5f;
   const Whole at = Whole(places < 0 ? 0 : places);
   return at > row.steps ? row.steps : at;
+}
+
+auto counted(const TABLE::Row &row) -> Flag {
+  if (row.steps == 0) return false;
+  const Float span = (row.most - row.least) / Float(row.steps);
+  return span == std::trunc(span) && row.least == std::trunc(row.least);
+}
+
+auto percent(const TABLE::Row &row) -> Flag {
+  return std::strcmp(row.unit, TABLE::PERCENTS) == 0;
+}
+
+auto shared(const TABLE::Row &row) -> Flag {
+  return row.steps == 0 && row.most <= TABLE::SHARE && ::percent(row);
 }
 
 auto snapped(const TABLE::Row &row, Float value) -> Float {
@@ -61,11 +76,10 @@ auto SOUND::PLUGINS::CORE::TABLE::notation(
   const STRING::Hot *named = ::words(*row);
   if (row->steps != 0 && named != nullptr)
     return String(named[::place(*row, clamped(sheet, index, value))]);
-  char buffer[DIGITS];
-  const char *shape = row->most >= COARSE ? "%.0f%s" : "%.2f%s";
-  std::snprintf(
-    buffer, sizeof(buffer), shape, static_cast<double>(value), row->unit);
-  return buffer;
+  if (::shared(*row)) return figure(value * PERCENT, true, row->unit);
+  const Flag whole =
+    row->most >= COARSE || ::counted(*row) || ::percent(*row);
+  return figure(value, whole, row->unit);
 }
 
 auto SOUND::PLUGINS::CORE::TABLE::control(

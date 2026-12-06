@@ -44,20 +44,3 @@ void SOUND::PLUGINS::SURFACES::sounded(
     }
   AUDIO::OUTPUT::feed(output.stream, output.scratch);
 }
-
-void SOUND::PLUGINS::SURFACES::spoken(
-  void *instance, AUDIO::PLUGIN::Sample *const *, Whole,
-  const AUDIO::PLUGIN::Event *events, Whole count) {
-  auto &out = *static_cast<Midiout *>(instance);
-  if (out.output == MIDI::OUTPUT::NONE) return;
-  for (Whole at = 0; at < count; ++at) {
-    const AUDIO::PLUGIN::Event &event = events[at];
-    const Flag on = event.kind == AUDIO::PLUGIN::Event::NOTE_ON;
-    if (!on && event.kind != AUDIO::PLUGIN::Event::NOTE_OFF) continue;
-    const Whole velocity =
-      std::clamp<Whole>(Whole(event.value * PEAK + 0.5f), 0, Whole(PEAK));
-    MIDI::OUTPUT::send(
-      out.output, {on ? MIDI::Message::NOTE_ON : MIDI::Message::NOTE_OFF, 0,
-                   event.index, on ? velocity : 0});
-  }
-}

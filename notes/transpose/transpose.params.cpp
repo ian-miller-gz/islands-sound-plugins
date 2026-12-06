@@ -1,4 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
+#include <cmath>
 #include <cstdio>
 
 #include "transpose.hpp"
@@ -45,9 +46,9 @@ auto SOUND::PLUGINS::TRANSPOSE::SURFACE::reading(void *instance, Whole index)
   -> String {
   if (!::sane(instance, index)) return {};
   char buffer[16];
-  std::snprintf(
-    buffer, sizeof(buffer), "%+.0f",
-    static_cast<double>(held(instance, index)));
+  const double steps = std::round(static_cast<double>(held(instance, index)));
+  if (steps == 0) return "0";
+  std::snprintf(buffer, sizeof(buffer), "%+.0f", steps);
   return buffer;
 }
 

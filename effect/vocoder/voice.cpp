@@ -40,6 +40,6 @@ const AUDIO::PLUGIN::Plug surface = {
   .outs = {{AUDIO::PLUGIN::Port::AUDIO}}};
 
 [[maybe_unused]] const Flag offered = SOUND::PLUGIN::offer(
-  {.name = "vocoder", .type = "effect", .surface = &surface});
+  {.name = "vocoder", .type = "effect", .surface = &surface, .needs = 1});
 
 }  // namespace

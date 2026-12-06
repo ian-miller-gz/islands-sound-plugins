@@ -19,7 +19,7 @@ inline constexpr CORE::TABLE::Row ROWS[] = {
   {"Sustain", "dB", -2, -12, 12, 0, nullptr},
   {"Threshold", "dB", -18, -40, 0, 0, nullptr},
   {"Ratio", "", 2, 1, 4, 0, nullptr},
-  {"Mix", "", 0.8f, 0, 1, 0, nullptr},
+  {"Mix", "%", 0.8f, 0, 1, 0, nullptr},
   {"Drive", "", 0.3f, 0, 1, 0, nullptr},
   {"Tilt", "dB", 2, -6, 6, 0, nullptr},
   {"Output", "dB", 0, -12, 12, 0, nullptr}};

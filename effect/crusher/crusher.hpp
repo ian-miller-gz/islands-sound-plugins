@@ -12,10 +12,10 @@ constexpr Whole MIX = 3;
 constexpr Whole PARAMETERS = 4;
 
 inline constexpr CORE::TABLE::Row ROWS[] = {
-  {"Bits", "", 8, 1, 16, 0, nullptr},
+  {"Bits", "", 8, 1, 16, 15, nullptr},
   {"Rate", "Hz", 8000, 100, 48000, 0, nullptr},
   {"Jitter", "", 0, 0, 1, 0, nullptr},
-  {"Mix", "", 1, 0, 1, 0, nullptr}};
+  {"Mix", "%", 1, 0, 1, 0, nullptr}};
 
 inline constexpr CORE::TABLE::Sheet SHEET = CORE::TABLE::sheet(ROWS);
 static_assert(SHEET.count == PARAMETERS);

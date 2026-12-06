@@ -7,6 +7,8 @@
 
 namespace SOUND::PLUGINS::ENSEMBLE {
 
+constexpr Float HEADROOM = 0.4f;
+
 constexpr Whole VIOLIN = 0;
 constexpr Whole VIOLA = 1;
 constexpr Whole CELLO = 2;
@@ -46,7 +48,7 @@ inline constexpr CORE::TABLE::Row ROWS[] = {
   {"Contrabass", "", 0, 0, 1, 0, nullptr},
   {"Attack", "s", 0.15f, QUICKEST, SLOWEST, 0, nullptr},
   {"Release", "s", 1.2f, QUICKEST, LONGEST, 0, nullptr},
-  {"Mix", "", 1, 0, 1, 0, nullptr},
+  {"Mix", "%", 1, 0, 1, 0, nullptr},
   {"Depth", "", 1, 0, 1, 0, nullptr},
   {"Chorus", "Hz", 0.6f, LEAST, SLOW, 0, nullptr},
   {"Vibrato", "Hz", 6, FAST, FASTEST, 0, nullptr},
@@ -54,7 +56,7 @@ inline constexpr CORE::TABLE::Row ROWS[] = {
   {"Bend", "st", 0, -SEMITONES, SEMITONES, 0, nullptr},
   {"Volume", "", 0.5f, 0, 1, 0, nullptr},
   {"Envelope", "", 0, 0, 1, MODES, ENVELOPES},
-  {"Velocity", "", 0.5f, 0, 1, 0, nullptr},
+  CORE::TABLE::VELOCITY,
   {"Formant", "", 0.3f, 0, 1, 0, nullptr}};
 static_assert(std::size(ROWS) == PARAMETERS);
 

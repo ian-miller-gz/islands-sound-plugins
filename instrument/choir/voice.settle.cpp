@@ -46,7 +46,7 @@ void envelope(CHOIR::Choir &choir) {
 
 void SOUND::PLUGINS::CHOIR::settle(Choir &choir) {
   const Float *rows = choir.rows;
-  choir.gain = rows[GAIN];
+  choir.gain = rows[GAIN] * HEADROOM;
   choir.scatter = rows[SCATTER] * Float(choir.rate);
   choir.singers = Whole(rows[SINGERS]);
   choir.blend = ::FULL / std::sqrt(Float(choir.singers));

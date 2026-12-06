@@ -31,8 +31,8 @@ inline constexpr CORE::TABLE::Row ROWS[] = {
   {"Pan2", "", 0.5f, LEFT, RIGHT, 0, nullptr},
   {"Pan3", "", -0.25f, LEFT, RIGHT, 0, nullptr},
   {"Pan4", "", 0.25f, LEFT, RIGHT, 0, nullptr},
-  {"Feedback", "", 0.3f, 0, 0.95f, 0, nullptr},
-  {"Mix", "", 0.35f, 0, 1, 0, nullptr}};
+  {"Feedback", "%", 0.3f, 0, 0.95f, 0, nullptr},
+  {"Mix", "%", 0.35f, 0, 1, 0, nullptr}};
 
 inline constexpr CORE::TABLE::Sheet SHEET = CORE::TABLE::sheet(ROWS);
 static_assert(SHEET.count == PARAMETERS);

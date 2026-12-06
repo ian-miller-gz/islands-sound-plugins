@@ -23,6 +23,7 @@ constexpr Whole DECAY = 15;
 constexpr Whole SUSTAIN = 16;
 constexpr Whole DRIVE = 17;
 constexpr Whole VOLUME = 18;
-constexpr Whole PARAMETERS = 19;
+constexpr Whole VELOCITY = 19;
+constexpr Whole PARAMETERS = 20;
 
 }  // namespace SOUND::PLUGINS::BULL

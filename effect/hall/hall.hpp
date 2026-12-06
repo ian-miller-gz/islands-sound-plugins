@@ -17,7 +17,7 @@ inline constexpr CORE::TABLE::Row ROWS[] = {
   {"Decay", "s", 2.5f, 0.2f, 20, 0, nullptr},
   {"Damp", "", 0.4f, 0, 1, 0, nullptr},
   {"Predelay", "ms", 20, 0, 200, 0, nullptr},
-  {"Mix", "", 0.3f, 0, 1, 0, nullptr}};
+  {"Mix", "%", 0.3f, 0, 1, 0, nullptr}};
 
 inline constexpr CORE::TABLE::Sheet SHEET = CORE::TABLE::sheet(ROWS);
 static_assert(SHEET.count == PARAMETERS);

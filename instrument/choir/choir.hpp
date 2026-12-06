@@ -9,6 +9,8 @@
 
 namespace SOUND::PLUGINS::CHOIR {
 
+constexpr Float HEADROOM = 4.68f;
+
 constexpr Whole GAIN = 0;
 constexpr Whole VOWEL = 1;
 constexpr Whole MORPH = 2;
