@@ -46,7 +46,7 @@ auto found(Whole pitch) -> const Pad * {
 
 auto paced(Whole index) -> Flag {
   return index == RHYTHM::PATTERN || index == RHYTHM::TEMPO ||
-         index == RHYTHM::SWING;
+         index == RHYTHM::SWING || index == RHYTHM::FOLLOW;
 }
 
 void run(RHYTHM::Box &box) {

@@ -28,6 +28,7 @@ constexpr Whole TIMING = 9;
 constexpr Whole DYNAMICS = 10;
 constexpr Whole ACCENT = 11;
 constexpr Whole JOINED = 12;
+constexpr Whole FOLLOW = 16;
 
 inline constexpr Whole LEVELLED[VOICES] = {
   LEVELS + KICK,      LEVELS + SNARE,        LEVELS + HAT,
@@ -57,9 +58,11 @@ inline constexpr CORE::TABLE::Row ROWS[] = {
   {"Tom Level", "", 0.6f, 0, 1, 0, nullptr},
   {"Clap Level", "", 0.6f, 0, 1, 0, nullptr},
   {"Rim Level", "", 0.5f, 0, 1, 0, nullptr},
-  {"Cowbell Level", "", 0.4f, 0, 1, 0, nullptr}};
+  {"Cowbell Level", "", 0.4f, 0, 1, 0, nullptr},
+  {"Follow Song", "", 1, 0, 1, 1, nullptr}};
 inline constexpr CORE::TABLE::Sheet SHEET = CORE::TABLE::sheet(ROWS);
 constexpr Whole PARAMETERS = SHEET.count;
-static_assert(PARAMETERS == JOINED + VOICES - TOM);
+static_assert(FOLLOW == JOINED + VOICES - TOM);
+static_assert(PARAMETERS == FOLLOW + 1);
 
 }  // namespace SOUND::PLUGINS::RHYTHM

@@ -9,7 +9,8 @@ inline constexpr PLUGIN::PANEL::Run PANELS[] = {
   {PLUGIN::PANEL::MIXER, 4},
   {PLUGIN::PANEL::titled(PLUGIN::PANEL::PLAIN, "Pattern"), 2},
   {PLUGIN::PANEL::VELOCITY, 2},
-  {PLUGIN::PANEL::MIXER, 4}};
+  {PLUGIN::PANEL::MIXER, 4},
+  {PLUGIN::PANEL::titled(PLUGIN::PANEL::PLAIN, "Pattern"), 1}};
 static_assert(PLUGIN::PANEL::counted(PANELS) == PARAMETERS);
 
 }  // namespace SOUND::PLUGINS::RHYTHM

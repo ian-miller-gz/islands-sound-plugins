@@ -15,7 +15,8 @@ constexpr Whole RUN = 3;
 constexpr Whole PITCH = 4;
 constexpr Whole VELOCITY = PITCH + LENGTH;
 constexpr Whole GATE = VELOCITY + LENGTH;
-constexpr Whole PARAMETERS = GATE + LENGTH;
+constexpr Whole FOLLOW = GATE + LENGTH;
+constexpr Whole PARAMETERS = FOLLOW + 1;
 
 constexpr Float SLOWEST = 20.0f;
 constexpr Float FASTEST = 300.0f;
@@ -39,6 +40,9 @@ inline constexpr CORE::TABLE::Row HEAD[] = {
   {"Run", "", 1, 0, 1, 1, nullptr}};
 static_assert(sizeof(HEAD) / sizeof(HEAD[0]) == PITCH);
 
+inline constexpr CORE::TABLE::Row TAIL = {"Follow Song", "", 1, 0, 1, 1,
+                                          nullptr};
+
 inline constexpr STRING::Hot WORDS[SHEETS] = {"Pitch", "Velocity", "Gate"};
 
 inline constexpr CORE::TABLE::Row SHAPES[SHEETS] = {
@@ -46,8 +50,7 @@ inline constexpr CORE::TABLE::Row SHAPES[SHEETS] = {
   {nullptr, "", 0.8f, 0, 1, 0, nullptr},
   {nullptr, "", 0.5f, 0, 1, 0, nullptr}};
 
-constexpr Whole WIDTH = 12;
-constexpr Whole DECIMAL = 10;
+constexpr Whole WIDTH = 12, DECIMAL = 10;
 constexpr char SPACE = ' ';
 constexpr char ZERO = '0';
 
@@ -69,7 +72,7 @@ constexpr void spell(STRING::Hot word, Whole number, char *into) {
 
 constexpr auto named() -> Names {
   Names names;
-  for (Whole at = PITCH; at < PARAMETERS; ++at)
+  for (Whole at = PITCH; at < FOLLOW; ++at)
     spell(
       WORDS[(at - PITCH) / LENGTH], (at - PITCH) % LENGTH + 1, names.text[at]);
   return names;
@@ -80,10 +83,11 @@ inline constexpr Names NAMES = named();
 constexpr auto built() -> Built {
   Built built;
   for (Whole at = 0; at < PITCH; ++at) built.rows[at] = HEAD[at];
-  for (Whole at = PITCH; at < PARAMETERS; ++at) {
+  for (Whole at = PITCH; at < FOLLOW; ++at) {
     built.rows[at] = SHAPES[(at - PITCH) / LENGTH];
     built.rows[at].name = NAMES.text[at];
   }
+  built.rows[FOLLOW] = TAIL;
   return built;
 }
 

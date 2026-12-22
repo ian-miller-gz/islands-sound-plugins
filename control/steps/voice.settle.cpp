@@ -15,6 +15,7 @@ auto beats(const STEPS::Sequencer &sequencer) -> Float {
 }  // namespace
 
 void SOUND::PLUGINS::STEPS::settle(Sequencer &sequencer) {
+  CORE::CLOCK::follow(sequencer.clock, sequencer.rows[FOLLOW] > 0);
   const Float lean = sequencer.rows[SWING] / EVEN - ::UNIT;
   CORE::CLOCK::settle(
     sequencer.clock, sequencer.rows[TEMPO], ::beats(sequencer), lean,

@@ -40,6 +40,7 @@ const AUDIO::PLUGIN::Plug surface = {
    .voicing = SOUND::PLUGIN::POLY,
    .surface = &surface,
    .panels = RHYTHM::PANELS,
-   .clocked = true});
+   .clocked = true,
+   .pace = {.tempo = RHYTHM::TEMPO, .follow = RHYTHM::FOLLOW}});
 
 }  // namespace

@@ -39,7 +39,8 @@ const AUDIO::PLUGIN::Plug surface = {
    .type = "notes",
    .surface = &surface,
    .answer = ARPEGGIATOR::answer,
-   .clocked = true});
+   .clocked = true,
+   .pace = {.tempo = ARPEGGIATOR::TEMPO, .follow = ARPEGGIATOR::FOLLOW}});
 
 }  // namespace
 

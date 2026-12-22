@@ -2,11 +2,14 @@
 #pragma once
 #include "autopan.hpp"
 #include "../../core/block/block.hpp"
+#include "../../core/clock/clock.hpp"
 #include "../../core/modulator/modulator.hpp"
 
 namespace SOUND::PLUGINS::AUTOPAN {
 
+constexpr Float STRAIGHT = 0.0f;
 constexpr Float SMOOTHING = 0.002f;
+constexpr Whole ONE = 1;
 constexpr Whole SIDES = 2;
 constexpr Whole LEFT = 0;
 constexpr Whole RIGHT = 1;
@@ -26,12 +29,13 @@ struct Effect {
   CORE::MODULATOR::Lfo lfo;
   CORE::MODULATOR::Smoother smoother;
   Float rows[PARAMETERS] = {};
-  Float tempo = 0;
+  CORE::CLOCK::Clock clock;
   CORE::BLOCK::Meter meter;
 };
 
 void build(Effect &effect);
 void settle(Effect &effect);
+void follow(Effect &effect);
 void apply(Effect &effect, const AUDIO::PLUGIN::Event &event);
 
 void hosted(Effect &effect, const AUDIO::PLUGIN::Event &event);

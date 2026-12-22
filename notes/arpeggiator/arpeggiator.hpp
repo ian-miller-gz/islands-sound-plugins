@@ -11,7 +11,8 @@ constexpr Whole DIVISION = 2;
 constexpr Whole OCTAVES = 3;
 constexpr Whole GATE = 4;
 constexpr Whole SEED = 5;
-constexpr Whole PARAMETERS = 6;
+constexpr Whole FOLLOW = 6;
+constexpr Whole PARAMETERS = 7;
 
 constexpr Whole MODES = 4;
 constexpr Whole DIVISIONS = 7;
@@ -41,7 +42,8 @@ inline constexpr CORE::TABLE::Row ROWS[] = {
   {"Division", "", SIXTEENTH, 0, DIVISIONS - 1, DIVISIONS - 1, LABELS},
   {"Octaves", "", 1, 1, RANGE, RANGE - 1, SPANS},
   {"Gate", "", 0.5f, SHORTEST, 1, 0, nullptr},
-  {"Seed", "", 0, 0, SEEDS, SEEDS, nullptr}};
+  {"Seed", "", 0, 0, SEEDS, SEEDS, nullptr},
+  {"Follow Song", "", 1, 0, 1, 1, nullptr}};
 static_assert(sizeof(ROWS) / sizeof(ROWS[0]) == PARAMETERS);
 
 inline constexpr CORE::TABLE::Sheet SHEET = CORE::TABLE::sheet(ROWS);

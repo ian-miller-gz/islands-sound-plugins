@@ -38,7 +38,8 @@ void turn(ARPEGGIATOR::Arpeggio &arpeggio, const AUDIO::PLUGIN::Event &event) {
   ARPEGGIATOR::settle(arpeggio);
 }
 
-void hosted(ARPEGGIATOR::Arpeggio &arpeggio, const AUDIO::PLUGIN::Event &event) {
+void hosted(
+  ARPEGGIATOR::Arpeggio &arpeggio, const AUDIO::PLUGIN::Event &event) {
   if (event.index == SOUND::PLUGIN::TRANSPORT::POSITION) return;
   CORE::CLOCK::heard(arpeggio.clock, event);
   ARPEGGIATOR::settle(arpeggio);
@@ -47,6 +48,7 @@ void hosted(ARPEGGIATOR::Arpeggio &arpeggio, const AUDIO::PLUGIN::Event &event) 
 }  // namespace
 
 void SOUND::PLUGINS::ARPEGGIATOR::settle(Arpeggio &arpeggio) {
+  CORE::CLOCK::follow(arpeggio.clock, arpeggio.rows[FOLLOW] > 0);
   CORE::CLOCK::settle(
     arpeggio.clock, arpeggio.rows[TEMPO], ::beats(arpeggio), STRAIGHT,
     arpeggio.rate);

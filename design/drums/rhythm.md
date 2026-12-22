@@ -1,6 +1,6 @@
 # rhythm — round 1
 
-Gains swing, a humanizer (timing and velocity), an accent lane in every pattern, and four more voices from the circuits that stand (tom, clap, rim, cowbell) — matrix lacks 90, 24 (accent steps), 91. Later rounds: pattern variations (24's rest), stamina (90's rest), a pan per voice (5), the host's tempo (seam S4: its own Tempo and Run rows stay), programs (3).
+Gains swing, a humanizer (timing and velocity), an accent lane in every pattern, and four more voices from the circuits that stand (tom, clap, rim, cowbell) — matrix lacks 90, 24 (accent steps), 91. Later rounds: pattern variations (24's rest), stamina (90's rest), a pan per voice (5), programs (3).
 
 ## Rows
 
@@ -21,6 +21,7 @@ The 8 standing rows keep their indices (Pattern, Tempo, Run, Fill, the four voic
 | 13 | Clap Level | | 0 | 1 | 0.6 | 0 | | new |
 | 14 | Rim Level | | 0 | 1 | 0.5 | 0 | | new |
 | 15 | Cowbell Level | | 0 | 1 | 0.4 | 0 | | new |
+| 16 | Follow Song | | 0 | 1 | 1 | 1 | | the song's tempo while on, the Tempo row's while off |
 
 Chain: the preset-rhythm box (sixteen patterns as tables, tempo, run, fill, voices drawn from the analogue circuits, over a frame clock). Swing is `CORE::CLOCK`'s own (step pairs long/short; sixteenth patterns only — the triplet patterns already swing; rest 0 keeps the box straight); Timing delays each internal hit by 0..Timing ms, Dynamics lowers each by up to Dynamics, both drawn from a seeded noise (deterministic per run); Accent: steps of the pattern's accent lane hit full, others at 1 − Accent × 0.4. Every pattern gains an accent lane and lanes for the four new voices, written by this order in our own figures for the named dances (the forms are public; no box's bit table is copied). Notes: 37 rim, 39 clap, 41–50 toms by height, 56 cowbell, beside today's.
 
