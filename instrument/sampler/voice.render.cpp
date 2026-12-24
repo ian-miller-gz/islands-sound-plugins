@@ -21,9 +21,10 @@ void sound(
   SAMPLER::Synth &synth, Whole at, AUDIO::PLUGIN::Sample *const *lanes,
   Whole frame) {
   SAMPLER::Voice &voice = synth.voices[at];
-  const Float gain =
-    CORE::ENVELOPE::tick(voice.loudness, synth.loudness) * voice.level;
-  const Whole reads = synth.clips[voice.clip].lanes.size();
+  const Float gain = CORE::ENVELOPE::tick(voice.loudness, synth.loudness) *
+                     voice.level * SAMPLER::risen(synth, voice);
+  const Whole reads =
+    voice.waits ? 0 : SAMPLER::sounded(synth.clips[voice.clip]).size();
   Float last = 0;
   for (Whole channel = 0; channel < synth.channels; ++channel) {
     if (channel < reads)
@@ -31,7 +32,7 @@ void sound(
         synth, voice, channel, SAMPLER::read(synth, voice, channel));
     lanes[channel][frame] += last * gain;
   }
-  const Flag walking = SAMPLER::walk(voice);
+  const Flag walking = SAMPLER::walk(voice) || voice.waits;
   if (!walking || !CORE::ENVELOPE::sounding(voice.loudness)) ::end(synth, at);
 }
 

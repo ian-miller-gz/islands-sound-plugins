@@ -52,6 +52,7 @@ const AUDIO::PLUGIN::Plug surface = {
    .type = "instrument",
    .voicing = SOUND::PLUGIN::POLY,
    .surface = &surface,
-   .panels = SAMPLER::PANELS});
+   .panels = SAMPLER::PANELS,
+   .supply = SAMPLER::supply});
 
 }  // namespace

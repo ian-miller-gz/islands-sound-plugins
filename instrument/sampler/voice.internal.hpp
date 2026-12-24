@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 #pragma once
 #include "sampler.hpp"
+#include "voice.clip.hpp"
 #include "../../core/block/block.hpp"
 #include "../../core/envelope/envelope.hpp"
 #include "../../core/filter/filter.hpp"
@@ -13,12 +14,6 @@ namespace SOUND::PLUGINS::SAMPLER {
 constexpr Whole STRIDE = 16;
 constexpr Whole ROOTS = 64;
 static_assert(POLYPHONY == CORE::VOICE::VOICES);
-
-struct Clip {
-  String name;
-  Vector<Vector<Float>> lanes;
-  Float ratio = 1;
-};
 
 struct Region {
   Integer origin = 0;
@@ -43,6 +38,8 @@ struct Voice {
   Float step = 0;
   Float level = 0;
   Flag held = false;
+  Flag waits = false;
+  Float rise = 1;
   Whole reader = 0;
   Region region;
   CORE::ENVELOPE::Gate loudness;
@@ -56,7 +53,7 @@ struct Synth {
   Whole channels = 0;
   Whole pace = 1;
   Float rows[PARAMETERS] = {};
-  Vector<Clip> clips;
+  Clips clips;
   CORE::VOICE::Allocator allocator = {.steal = CORE::VOICE::QUIETEST};
   Voice voices[POLYPHONY];
   CORE::ENVELOPE::Envelope loudness;
@@ -71,8 +68,9 @@ struct Synth {
 using Surface = CORE::TABLE::Surface<Synth, SHEET>;
 
 void take(Synth &synth);
+void enter(const Synth &synth, Voice &voice);
+auto risen(const Synth &synth, Voice &voice) -> Float;
 void tone(Synth &synth);
-auto frames(const Clip &clip) -> Whole;
 
 auto picked(const Synth &synth, Float value) -> Float;
 auto reading(void *instance, Whole index) -> String;
