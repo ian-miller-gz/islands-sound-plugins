@@ -42,7 +42,8 @@ const AUDIO::PLUGIN::Plug surface = {
   {.name = "autopan",
    .type = "effect",
    .surface = &surface,
-   .clocked = true});
+   .clocked = true,
+   .pace = {.tempo = AUTOPAN::TEMPO, .follow = AUTOPAN::FOLLOW}});
 
 }  // namespace
 
@@ -54,5 +55,6 @@ void SOUND::PLUGINS::AUTOPAN::apply(
   if (event.index >= PARAMETERS) return;
   effect.rows[event.index] =
     CORE::TABLE::clamped(SHEET, event.index, event.value);
+  if (event.index == FOLLOW) follow(effect);
   settle(effect);
 }

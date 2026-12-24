@@ -11,7 +11,8 @@ constexpr Whole SHAPE = 2;
 constexpr Whole SYNC = 3;
 constexpr Whole TEMPO = 4;
 constexpr Whole DIVISION = 5;
-constexpr Whole PARAMETERS = 6;
+constexpr Whole FOLLOW = 6;
+constexpr Whole PARAMETERS = 7;
 
 inline constexpr STRING::Hot SHAPES[] = {"Sine", "Triangle", "Square"};
 inline constexpr STRING::Hot DIVISIONS[] = {"1/1", "1/2", "1/4", "1/8", "1/16"};
@@ -22,7 +23,8 @@ inline constexpr CORE::TABLE::Row ROWS[] = {
   {"Shape", "", 0, 0, 2, 2, SHAPES},
   {"Sync", "", 0, 0, 1, 1, nullptr},
   {"Tempo", "bpm", 120, 40, 240, 0, nullptr},
-  {"Division", "", 2, 0, 4, 4, DIVISIONS}};
+  {"Division", "", 2, 0, 4, 4, DIVISIONS},
+  {"Follow Song", "", 1, 0, 1, 1, nullptr}};
 
 inline constexpr CORE::TABLE::Sheet SHEET = CORE::TABLE::sheet(ROWS);
 static_assert(SHEET.count == PARAMETERS);

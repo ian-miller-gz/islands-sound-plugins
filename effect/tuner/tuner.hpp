@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 #pragma once
 #include "../../../plugin.hpp"
+#include "../../core/notes/notes.hpp"
 #include "../../core/table/table.hpp"
 
 namespace SOUND::PLUGINS::TUNER {
@@ -21,7 +22,7 @@ constexpr Whole PENTATONIC = 4;
 constexpr Whole BLUES = 5;
 constexpr Whole SCALES = 6;
 
-constexpr Whole KEYS = 12;
+constexpr Whole KEYS = CORE::NOTES::OCTAVE;
 constexpr Float OCTAVE = 12.0f;
 constexpr Float BRISK = 20.0f;
 constexpr Float SLOWEST = 400.0f;
@@ -35,14 +36,10 @@ inline constexpr Whole MASKS[] = {0b111111111111, 0b101010110101,
                                   0b001010010101, 0b010011101001};
 static_assert(sizeof(MASKS) / sizeof(MASKS[0]) == SCALES);
 
-inline constexpr STRING::Hot NOTES[] = {"C",  "C#", "D",  "D#", "E",  "F",
-                                        "F#", "G",  "G#", "A",  "A#", "B"};
-static_assert(sizeof(NOTES) / sizeof(NOTES[0]) == KEYS);
-
 inline constexpr CORE::TABLE::Row ROWS[] = {
   {"Scale", "", Float(CHROMATIC), Float(CHROMATIC), Float(BLUES), SCALES - 1,
    NAMES},
-  {"Root", "", 0, 0, Float(KEYS - 1), KEYS - 1, NOTES},
+  {"Root", "", 0, 0, Float(KEYS - 1), KEYS - 1, CORE::NOTES::ROOTS},
   {"Retune", "ms", BRISK, 0, SLOWEST, 0, nullptr},
   {"Humanise", "", 0, 0, 1, 0, nullptr},
   {"Formant", "", 1, 0, 1, 1, nullptr},

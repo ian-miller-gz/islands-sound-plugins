@@ -77,7 +77,7 @@ auto channel(const Event &event) -> Whole {
   return event.channel < CHANNELS ? event.channel : UNSTATED;
 }
 
-void write(Midiout &out, const Event &event) {
+void sent(Midiout &out, const Event &event) {
   const Row *row = std::ranges::find(ROWS, event.kind, &Row::event);
   if (row == std::end(ROWS) || event.index > HIGHEST) return;
   MIDI::Message message = {
@@ -92,5 +92,5 @@ void SOUND::PLUGINS::SURFACES::spoken(
   const AUDIO::PLUGIN::Event *events, Whole count) {
   auto &out = *static_cast<Midiout *>(instance);
   if (out.output == MIDI::OUTPUT::NONE) return;
-  for (Whole at = 0; at < count; ++at) ::write(out, events[at]);
+  for (Whole at = 0; at < count; ++at) ::sent(out, events[at]);
 }

@@ -47,6 +47,7 @@ void SOUND::PLUGINS::AUTOPAN::render(
   for (Whole frame = 0; frame < frames; ++frame) {
     CORE::BLOCK::due(cursor, events, count, frame, steer);
     ::play(effect, lanes, frame);
+    CORE::CLOCK::pass(effect.clock, ONE);
     const Float loud = CORE::BLOCK::loudest(lanes, effect.channels, frame);
     if (loud > peak) peak = loud;
   }

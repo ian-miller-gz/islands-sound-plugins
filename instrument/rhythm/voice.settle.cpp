@@ -50,6 +50,7 @@ void SOUND::PLUGINS::RHYTHM::settle(Box &box) {
 }
 
 void SOUND::PLUGINS::RHYTHM::pace(Box &box) {
+  CORE::CLOCK::follow(box.clock, box.rows[FOLLOW] > 0);
   const Pattern &chosen = pattern(Whole(box.rows[PATTERN]));
   const Float swing = chosen.division == SIXTEENTHS ? box.rows[SWING] : ::EVEN;
   CORE::CLOCK::settle(

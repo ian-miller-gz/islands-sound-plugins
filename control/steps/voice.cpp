@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 #include "voice.internal.hpp"
+#include "steps.panels.hpp"
 
 namespace {
 using namespace SOUND::PLUGINS;
@@ -37,6 +38,8 @@ const AUDIO::PLUGIN::Plug surface = {
    .type = "control",
    .surface = &surface,
    .answer = STEPS::answer,
-   .clocked = true});
+   .panels = STEPS::PANELS,
+   .clocked = true,
+   .pace = {.tempo = STEPS::TEMPO, .follow = STEPS::FOLLOW}});
 
 }  // namespace
