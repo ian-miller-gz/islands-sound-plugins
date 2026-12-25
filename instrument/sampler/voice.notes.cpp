@@ -15,6 +15,8 @@ void struck(SAMPLER::Synth &synth, Whole at) {
   voice.along = 0;
   voice.turned = false;
   voice.held = true;
+  voice.waits = false;
+  voice.rise = 1;
   voice.reader =
     SAMPLER::reader(synth, SAMPLER::base(synth, voice, Float(note.pitch)));
   for (CORE::SHAPER::Oversampler &down : voice.downs) down = {};

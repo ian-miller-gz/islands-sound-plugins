@@ -1,4 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
+#include <utility>
+
 #include "voice.internal.hpp"
 #include "../../core/dynamics/dynamics.hpp"
 #include "../../core/filter/filter.hpp"
@@ -47,5 +49,8 @@ void SOUND::PLUGINS::SAMPLER::tone(Synth &synth) {
     const Float level = ::fallen(::LOUD, ::QUIET, place);
     line[frame] = level * CORE::FILTER::tick(filter, ::voiced(oscillator));
   }
-  synth.clips.push_back({.name = CLIPS[0], .lanes = {line}, .ratio = 1});
+  Clip &clip = synth.clips.emplace_back();
+  clip.name = CLIPS[0];
+  clip.lanes = Samples({std::move(line)});
+  clip.stands.store(true);
 }

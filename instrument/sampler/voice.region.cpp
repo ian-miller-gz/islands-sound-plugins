@@ -10,12 +10,12 @@ constexpr Whole OFF = 0;
 constexpr Whole FORWARD = 1;
 constexpr Whole SUSTAIN = 3;
 
-struct Span {
+struct Bounds {
   Integer low;
   Integer high;
 };
 
-auto spanned(const Float *rows, Whole one, Whole other, Float top) -> Span {
+auto spanned(const Float *rows, Whole one, Whole other, Float top) -> Bounds {
   const Float low = rows[one] < rows[other] ? rows[one] : rows[other];
   const Float high = rows[one] < rows[other] ? rows[other] : rows[one];
   return {
@@ -23,7 +23,7 @@ auto spanned(const Float *rows, Whole one, Whole other, Float top) -> Span {
     Integer(high / SAMPLER::PERCENT * top)};
 }
 
-auto held(Integer value, Span span) -> Integer {
+auto held(Integer value, Bounds span) -> Integer {
   return value < span.low ? span.low : value > span.high ? span.high : value;
 }
 
@@ -39,9 +39,9 @@ auto SOUND::PLUGINS::SAMPLER::region(
   if (count == 0) return {};
   const Float *rows = synth.rows;
   const Float top = Float(count - 1);
-  const Span play = ::spanned(rows, START, END, top);
-  const Span marks = ::spanned(rows, REPEAT, TURN, top);
-  const Span loop = {::held(marks.low, play), ::held(marks.high, play)};
+  const Bounds play = ::spanned(rows, START, END, top);
+  const Bounds marks = ::spanned(rows, REPEAT, TURN, top);
+  const Bounds loop = {::held(marks.low, play), ::held(marks.high, play)};
   const Flag reversed = rows[REVERSE] > ::HALF;
   Region region = {
     .origin = reversed ? play.high : play.low,

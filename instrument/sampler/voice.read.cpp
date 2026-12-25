@@ -25,8 +25,8 @@ auto floored(Float along) -> Integer {
 }
 
 auto linear(
-  const Vector<Float> &line, const SAMPLER::Region &region,
-  Float along) -> Float {
+  const Vector<Float> &line, const SAMPLER::Region &region, Float along)
+  -> Float {
   const Integer at = ::floored(along);
   const Float here = ::tap(line, region, at);
   const Float there = ::tap(line, region, at + 1);
@@ -34,8 +34,8 @@ auto linear(
 }
 
 auto cubic(
-  const Vector<Float> &line, const SAMPLER::Region &region,
-  Float along) -> Float {
+  const Vector<Float> &line, const SAMPLER::Region &region, Float along)
+  -> Float {
   const Integer at = ::floored(along);
   Float points[POINTS];
   for (Whole point = 0; point < POINTS; ++point)
@@ -77,7 +77,7 @@ auto SOUND::PLUGINS::SAMPLER::reader(const Synth &synth, Float step) -> Whole {
 
 auto SOUND::PLUGINS::SAMPLER::read(const Synth &synth, Voice &voice, Whole lane)
   -> Float {
-  const Vector<Float> &line = synth.clips[voice.clip].lanes[lane];
+  const Vector<Float> &line = sounded(synth.clips[voice.clip])[lane];
   const Float early = ::point(synth, voice, line, voice.along);
   if (!::READERS[voice.reader].doubled) return early;
   const Float heading = voice.turned ? -voice.step : voice.step;
