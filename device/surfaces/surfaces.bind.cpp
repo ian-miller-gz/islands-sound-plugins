@@ -9,13 +9,6 @@ namespace {
 using namespace SOUND::PLUGINS;
 using namespace SOUND::PLUGINS::SURFACES;
 
-auto taken(const String &device, Whole fallback) -> Whole {
-  for (const AUDIO::INPUT::Device &row : AUDIO::INPUT::GET::devices())
-    if (row.name == device && row.channels != 0)
-      return std::min(row.channels, AUDIO::LANES);
-  return fallback;
-}
-
 auto given(const String &device, Whole fallback) -> Whole {
   for (const AUDIO::OUTPUT::Device &row : AUDIO::OUTPUT::GET::devices())
     if (row.name == device && row.channels != 0)
@@ -29,11 +22,13 @@ auto SOUND::PLUGINS::SURFACES::hear(
   void *instance, const String &device, Whole lane) -> Flag {
   if (instance == nullptr || device.empty()) return false;
   auto &input = *static_cast<Input *>(instance);
-  input.lanes = ::taken(device, input.channels);
-  input.lane = std::min(lane, input.lanes - 1);
-  input.stream = AUDIO::INPUT::create(input.rate, input.lanes, device);
+  const Flag alone = lane >= SOUND::PLUGIN::ALONE;
+  input.lanes = alone ? 1 : input.channels;
+  input.stream = AUDIO::INPUT::create(
+    input.rate, input.lanes, device,
+    alone ? lane - SOUND::PLUGIN::ALONE : lane);
   if (input.stream == AUDIO::INPUT::NONE) return false;
-  input.scratch.assign(::ROOM * input.lanes, 0);
+  input.scratch.reserve(::ROOM * input.lanes);
   return true;
 }
 auto SOUND::PLUGINS::SURFACES::sound(

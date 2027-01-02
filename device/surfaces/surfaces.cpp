@@ -77,7 +77,11 @@ const AUDIO::PLUGIN::Plug midiout = {
   .outs = {}};
 
 const SOUND::PLUGIN::Offer OFFERS[] = {
-  {.name = INPUT, .type = "device", .surface = &input, .bind = hear},
+  {.name = INPUT,
+   .type = "device",
+   .surface = &input,
+   .bind = hear,
+   .waits = SURFACES::waits},
   {.name = OUTPUT, .type = "device", .surface = &output, .bind = sound},
   {.name = MIDIOUT,
    .type = "device",
